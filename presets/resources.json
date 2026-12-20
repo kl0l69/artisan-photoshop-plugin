@@ -1,0 +1,472 @@
+{
+ "format": "artisan-resources",
+ "version": 1,
+ "updated": "2026-12-20",
+ "note": "روابط خارجية تُفتح بضغطة المستخدم فقط، وتحتاج إنترنت. راجع ترخيص كل أصل عند منشئه قبل الاستخدام التجاري.",
+ "items": [
+  {
+   "id": "mockupworld",
+   "name": "Mockup World",
+   "url": "https://www.mockupworld.co/",
+   "category": "mockups",
+   "kind": "دليل",
+   "access": "مجاني",
+   "files": "PSD",
+   "desc": "دليل موك أب مجاني؛ الترخيص لكل عنصر عند منشئه.",
+   "tags": [
+    "mockups",
+    "free"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "unblast",
+   "name": "Unblast",
+   "url": "https://unblast.com/",
+   "category": "mockups",
+   "kind": "مختلط",
+   "access": "مختلط",
+   "files": "PSD, AI, خطوط",
+   "desc": "موك أب وخطوط وأيقونات وقوالب؛ شروط لكل أصل.",
+   "tags": [
+    "mockups",
+    "fonts"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "mockupsdesign",
+   "name": "Mockups Design",
+   "url": "https://mockups-design.com/",
+   "category": "mockups",
+   "kind": "مختلط",
+   "access": "مختلط",
+   "files": "PSD",
+   "desc": "موك أب PSD مجاني؛ تحقق من الترخيص الحالي.",
+   "tags": [
+    "mockups"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "lsgraphics",
+   "name": "LS Graphics",
+   "url": "https://www.ls.graphics/",
+   "category": "mockups",
+   "kind": "متجر",
+   "access": "مختلط",
+   "files": "PSD",
+   "desc": "موك أب أجهزة وهوية وتغليف ومطبوعات بجودة عالية.",
+   "tags": [
+    "mockups",
+    "branding"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "pixeden",
+   "name": "Pixeden",
+   "url": "https://www.pixeden.com/",
+   "category": "mockups",
+   "kind": "مختلط",
+   "access": "مختلط",
+   "files": "PSD",
+   "desc": "موك أب وموارد تصميم؛ مجاني ومميز.",
+   "tags": [
+    "mockups",
+    "ui"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "freemockupzone",
+   "name": "Free Mockup Zone",
+   "url": "https://freemockupzone.com/",
+   "category": "mockups",
+   "kind": "دليل",
+   "access": "مجاني",
+   "files": "PSD",
+   "desc": "مطبوعات وتغليف وقرطاسية وأجهزة.",
+   "tags": [
+    "mockups",
+    "print"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "placeit",
+   "name": "Placeit",
+   "url": "https://placeit.net/",
+   "category": "mockups",
+   "kind": "مولّد",
+   "access": "مجاني محدود",
+   "files": "أونلاين",
+   "desc": "مولّد موك أب ملابس ومنتجات وشعارات؛ بعض الميزات مدفوعة.",
+   "tags": [
+    "mockups",
+    "online"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "pacdora",
+   "name": "Pacdora",
+   "url": "https://www.pacdora.com/",
+   "category": "mockups",
+   "kind": "مولّد",
+   "access": "مجاني محدود",
+   "files": "أونلاين, 3D",
+   "desc": "موك أب تغليف بتحرير أونلاين واتجاه ثلاثي الأبعاد.",
+   "tags": [
+    "packaging",
+    "3d"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "rotato",
+   "name": "Rotato",
+   "url": "https://rotato.app/",
+   "category": "mockups",
+   "kind": "تطبيق",
+   "access": "مدفوع",
+   "files": "3D",
+   "desc": "موك أب أجهزة ثلاثي الأبعاد.",
+   "tags": [
+    "devices",
+    "3d"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "mrmockup",
+   "name": "Mr.Mockup",
+   "url": "https://mrmockup.com/",
+   "category": "mockups",
+   "kind": "متجر",
+   "access": "مدفوع",
+   "files": "PSD",
+   "desc": "مشاهد موك أب مميزة؛ تحقق من المجاني والترخيص.",
+   "tags": [
+    "mockups",
+    "premium"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "graphicburger",
+   "name": "GraphicBurger",
+   "url": "https://graphicburger.com/",
+   "category": "mockups",
+   "kind": "مختلط",
+   "access": "مختلط",
+   "files": "PSD, AI",
+   "desc": "موارد جرافيك وموك أب؛ تحقق من الترخيص.",
+   "tags": [
+    "graphics"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "freepik",
+   "name": "Freepik",
+   "url": "https://www.freepik.com/",
+   "category": "mockups",
+   "kind": "متجر",
+   "access": "مجاني محدود",
+   "files": "PSD, AI, صور",
+   "desc": "مكتبة كبيرة مختلطة؛ قواعد الإسناد تختلف.",
+   "tags": [
+    "vectors",
+    "photos"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "behance",
+   "name": "Behance",
+   "url": "https://www.behance.net/",
+   "category": "inspiration",
+   "kind": "أعمال",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "دراسات حالة وأنظمة هوية وحملات.",
+   "tags": [
+    "branding",
+    "case-study"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "dribbble",
+   "name": "Dribbble",
+   "url": "https://dribbble.com/",
+   "category": "inspiration",
+   "kind": "أعمال",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "أفكار بصرية وتفاصيل واجهات ورسوم.",
+   "tags": [
+    "ui",
+    "illustration"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "url": "https://www.pinterest.com/",
+   "category": "inspiration",
+   "kind": "لوحات",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "لوحات مزاج واستكشاف بصري واسع.",
+   "tags": [
+    "moodboard"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "awwwards",
+   "name": "Awwwards",
+   "url": "https://www.awwwards.com/",
+   "category": "inspiration",
+   "kind": "جوائز",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "تجارب ويب وإدارة فنية رقمية.",
+   "tags": [
+    "web"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "siteinspire",
+   "name": "SiteInspire",
+   "url": "https://www.siteinspire.com/",
+   "category": "inspiration",
+   "kind": "دليل",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "تخطيطات ويب وأساليب بصرية.",
+   "tags": [
+    "web",
+    "layout"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "designspiration",
+   "name": "Designspiration",
+   "url": "https://www.designspiration.com/",
+   "category": "inspiration",
+   "kind": "بحث",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "بحث بصري عبر تخصصات التصميم.",
+   "tags": [
+    "search"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "savee",
+   "name": "Savee",
+   "url": "https://savee.it/",
+   "category": "inspiration",
+   "kind": "حفظ",
+   "access": "مجاني محدود",
+   "files": "—",
+   "desc": "حفظ بصري منسّق ومراجع إدارة فنية.",
+   "tags": [
+    "bookmarks"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "muzli",
+   "name": "Muzli",
+   "url": "https://muz.li/",
+   "category": "inspiration",
+   "kind": "تدفّق",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "إلهام تصميم واكتشاف إبداعي.",
+   "tags": [
+    "feed"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "mobbin",
+   "name": "Mobbin",
+   "url": "https://mobbin.com/",
+   "category": "inspiration",
+   "kind": "أنماط",
+   "access": "مجاني محدود",
+   "files": "—",
+   "desc": "أنماط واجهات تطبيقات وويب حقيقية.",
+   "tags": [
+    "ui"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "godly",
+   "name": "Godly",
+   "url": "https://godly.website/",
+   "category": "inspiration",
+   "kind": "دليل",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "إلهام ويب حديث.",
+   "tags": [
+    "web"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "fontsinuse",
+   "name": "Fonts In Use",
+   "url": "https://fontsinuse.com/",
+   "category": "inspiration",
+   "kind": "طباعة",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "أمثلة طباعة حقيقية وبحث خطوط.",
+   "tags": [
+    "typography"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "eyeondesign",
+   "name": "AIGA Eye on Design",
+   "url": "https://eyeondesign.aiga.org/",
+   "category": "inspiration",
+   "kind": "مقالات",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "ثقافة تصميم وبحث إبداعي.",
+   "tags": [
+    "editorial"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "adobecolor",
+   "name": "Adobe Color",
+   "url": "https://color.adobe.com/",
+   "category": "color",
+   "kind": "أداة",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "تناسقات لونية وأدوات تباين.",
+   "tags": [
+    "color"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "coolors",
+   "name": "Coolors",
+   "url": "https://coolors.co/",
+   "category": "color",
+   "kind": "أداة",
+   "access": "مجاني محدود",
+   "files": "—",
+   "desc": "توليد لوحات واستخراج ألوان من صورة.",
+   "tags": [
+    "color"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "happyhues",
+   "name": "Happy Hues",
+   "url": "https://www.happyhues.co/",
+   "category": "color",
+   "kind": "مرجع",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "لوحات مع دور كل لون في الواجهة.",
+   "tags": [
+    "color",
+    "ui"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "colorhunt",
+   "name": "Color Hunt",
+   "url": "https://colorhunt.co/",
+   "category": "color",
+   "kind": "لوحات",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "لوحات لونية مختارة.",
+   "tags": [
+    "color"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "ixdf-grid",
+   "name": "IxDF — Grid Systems",
+   "url": "https://ixdf.org/literature/topics/grid-systems",
+   "category": "grid",
+   "kind": "مقال",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "شرح أنواع الشبكات ومتى تُستخدم.",
+   "tags": [
+    "grid"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  },
+  {
+   "id": "figma-golden",
+   "name": "Figma — Golden Ratio",
+   "url": "https://www.figma.com/resource-library/golden-ratio/",
+   "category": "grid",
+   "kind": "مقال",
+   "access": "مجاني",
+   "files": "—",
+   "desc": "النسبة الذهبية ومبادئ التخطيط.",
+   "tags": [
+    "grid"
+   ],
+   "reviewed": "2026-12-20",
+   "notes": ""
+  }
+ ]
+}
