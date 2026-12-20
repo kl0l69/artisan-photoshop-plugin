@@ -118,7 +118,7 @@
     { id: "grid.preview", module: "grid", ar: "معاينة من نفس أرقام التصدير", status: "implemented", test: "المعاينة ترسم نفس المصفوفة التي يصدّرها الملف؛ عدد الخطوط في الجدول يطابقها." },
     { id: "grid.guides", module: "grid", ar: "تصدير الأدلة والمواصفات", status: "implemented", test: "«نسخ الأدلة» ينسخ قائمة المواضع، و«تصدير JSON» يحفظ المواصفات." },
     /* themes */
-    { id: "themes.presets", module: "themes", ar: "12 اتجاهًا تصميميًا", status: "implemented", test: "تظهر 12 بطاقة، ولكل واحدة وصف ومواصفات واستخدامات." },
+    { id: "themes.presets", module: "themes", ar: "12 اتجاهًا تصميميًا", status: "tested", test: "تظهر 12 بطاقة، ولكل واحدة وصف ومواصفات واستخدامات." },
     { id: "themes.apply", module: "themes", ar: "تطبيق الاتجاه على الواجهة", status: "implemented", test: "اضغط «تطبيق»: يتغير ثيم الواجهة ولون التمييز فورًا." },
     { id: "themes.derive", module: "themes", ar: "اشتقاق اتجاه من لون", status: "implemented", test: "أدخل لونًا واختر مزاجًا: يُشتق اتجاه جديد بثيم يتبع سطوع اللون." },
     /* bulk */
@@ -128,9 +128,9 @@
     { id: "bulk.run", module: "bulk", ar: "تنفيذ الدفعة وتقرير مكتوب", status: "implemented", test: "شغّل الدفعة: تُحفظ صور PNG لكل سجل مع تقرير نصي بالنجاح والفشل." },
     /* developer + help */
     { id: "dev.profile", module: "developer", ar: "بيانات المطوّر وروابطه", status: "implemented", test: "تظهر الصفحة الاسم والدور وGitHub، وفتح الرابط يعمل عبر المتصفح." },
-    { id: "dev.logo", module: "developer", ar: "شعار الأفعى للمطوّر", status: "implemented", test: "يظهر شعار الأفعى المتجه في بطاقة المطوّر بحدّة على أي مقاس." },
+    { id: "dev.logo", module: "developer", ar: "شعار الأفعى للمطوّر", status: "tested", test: "يظهر شعار الأفعى المتجه في بطاقة المطوّر بحدّة على أي مقاس." },
     { id: "help.faq", module: "help", ar: "أسئلة شائعة تصف السلوك الفعلي", status: "implemented", test: "افتح أي سؤال: ينكشف جوابه، والجواب يطابق سلوك الإضافة." },
-    { id: "help.feedback", module: "help", ar: "نموذج ملاحظة ينسخ نفسه", status: "implemented", test: "اكتب ملاحظة واضغط «جهّز الملاحظة»: يظهر نص جاهز ويُنسخ." }
+    { id: "help.feedback", module: "help", ar: "نموذج ملاحظة ينسخ نفسه", status: "tested", test: "اكتب ملاحظة واضغط «جهّز الملاحظة»: يظهر نص جاهز ويُنسخ." }
   ];
 
   function all() { return F.slice(); }

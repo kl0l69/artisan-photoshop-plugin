@@ -1,243 +1,420 @@
-<!doctype html><html><head><meta charset="utf-8"><title>cobra</title>
-<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<!doctype html><html><head><meta charset="utf-8"><title>artisan cobra</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
 <body>
 <script src="../node_modules/three/build/three.min.js"></script>
 <script>
 (function () {
-  var W = 1024, H = 1024;
+  var Q = new URLSearchParams(location.search);
+  var SIZE = parseInt(Q.get("size") || "2048", 10);
+  var SHOT = Q.get("shot") || "hero";
   var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(1);
+  renderer.setSize(SIZE, SIZE); renderer.setPixelRatio(1);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 0.92;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   if (renderer.outputColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.body.appendChild(renderer.domElement);
 
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0.15, 0.42, 7.1);
-  camera.lookAt(0, 0.30, 0);
+  var camera = new THREE.PerspectiveCamera(30, 1, 0.02, 200);
 
-  function scaleTexture() {
-    var c = document.createElement("canvas"); c.width = c.height = 512;
+  /* ---------------- textures ---------------- */
+  function scaleMap() {
+    var S = 1024, c = document.createElement("canvas"); c.width = c.height = S;
     var g = c.getContext("2d");
-    g.fillStyle = "#808080"; g.fillRect(0, 0, 512, 512);
-    var rows = 16, cols = 12;
-    for (var y = 0; y < rows; y++) {
-      for (var x = 0; x < cols; x++) {
-        var cx = (x + (y % 2 ? 0.5 : 0)) * (512 / cols);
-        var cy = y * (512 / rows);
-        var grad = g.createRadialGradient(cx, cy - 6, 2, cx, cy, 22);
-        grad.addColorStop(0, "#f2f2f2"); grad.addColorStop(1, "#5a5a5a");
-        g.fillStyle = grad;
-        g.beginPath();
-        g.ellipse(cx, cy, 17, 13, 0, 0, Math.PI * 2);
-        g.fill();
-      }
+    g.fillStyle = "#6a6a6a"; g.fillRect(0, 0, S, S);
+    var cols = 12, rows = 15, w = S / cols, h = S / rows;
+    for (var y = -1; y <= rows; y++) for (var x = -1; x <= cols; x++) {
+      var cx = (x + (y % 2 ? 0.5 : 0)) * w + w / 2, cy = y * h + h / 2;
+      var gr = g.createRadialGradient(cx, cy - h * 0.28, 1, cx, cy, w * 0.62);
+      gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.45, "#8c8c8c"); gr.addColorStop(1, "#232323");
+      g.fillStyle = gr;
+      g.beginPath(); g.ellipse(cx, cy, w * 0.45, h * 0.56, 0, 0, Math.PI * 2); g.fill();
     }
-    var t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(3, 9);
-    return t;
+    var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
   }
-  var scales = scaleTexture();
+  function colorMap() {
+    var S = 512, c = document.createElement("canvas"); c.width = c.height = S;
+    var g = c.getContext("2d");
+    g.fillStyle = "#0b4a2e"; g.fillRect(0, 0, S, S);
+    for (var i = 0; i < 1300; i++) {
+      var r = 4 + Math.random() * 18, x = Math.random() * S, y = Math.random() * S;
+      g.fillStyle = "rgba(5,38,23," + (0.07 + Math.random() * 0.18).toFixed(3) + ")";
+      g.beginPath(); g.ellipse(x, y, r, r * 0.62, Math.random() * 3, 0, Math.PI * 2); g.fill();
+    }
+    for (var j = 0; j < 900; j++) {
+      var x2 = Math.random() * S, y2 = Math.random() * S, r2 = 2 + Math.random() * 8;
+      g.fillStyle = "rgba(74,214,140," + (0.03 + Math.random() * 0.10).toFixed(3) + ")";
+      g.beginPath(); g.arc(x2, y2, r2, 0, Math.PI * 2); g.fill();
+    }
+    var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  var bump = scaleMap(); bump.repeat.set(4.5, 13);
+  var cmap = colorMap(); cmap.repeat.set(2.2, 6);
 
   var skin = new THREE.MeshPhysicalMaterial({
-    color: 0x1d7a4b, roughness: 0.42, metalness: 0.05, clearcoat: 0.55, clearcoatRoughness: 0.35,
-    sheen: 0.6, sheenColor: new THREE.Color(0x7ef0b0), bumpMap: scales, bumpScale: 0.075
+    map: cmap, color: 0xffffff, vertexColors: true,
+    roughness: 0.36, metalness: 0.06,
+    clearcoat: 0.65, clearcoatRoughness: 0.30,
+    sheen: 0.35, sheenColor: new THREE.Color(0x2bd07f), sheenRoughness: 0.45,
+    bumpMap: bump, bumpScale: 0.055, side: THREE.DoubleSide
   });
-  var belly = new THREE.MeshPhysicalMaterial({
-    color: 0xbfe8b0, roughness: 0.5, clearcoat: 0.3, bumpMap: scales, bumpScale: 0.02
+  var hoodSkin = new THREE.MeshPhysicalMaterial({
+    map: cmap, color: 0xffffff, vertexColors: true,
+    roughness: 0.52, metalness: 0.04,
+    clearcoat: 0.22, clearcoatRoughness: 0.55,
+    sheen: 0.45, sheenColor: new THREE.Color(0x2bd07f), sheenRoughness: 0.5,
+    bumpMap: bump, bumpScale: 0.07, side: THREE.DoubleSide
   });
-  var hoodMat = new THREE.MeshPhysicalMaterial({
-    color: 0x17693f, roughness: 0.34, clearcoat: 0.8, sheen: 0.9, sheenColor: new THREE.Color(0x8affc2),
-    bumpMap: scales, bumpScale: 0.09
+  var skinSolid = new THREE.MeshPhysicalMaterial({
+    map: cmap, color: 0x0e5636, roughness: 0.36, metalness: 0.06,
+    clearcoat: 0.65, clearcoatRoughness: 0.30, bumpMap: bump, bumpScale: 0.05
   });
-  var fangMat = new THREE.MeshPhysicalMaterial({ color: 0xf7fff9, roughness: 0.18, clearcoat: 1 });
-  var eyeMat = new THREE.MeshPhysicalMaterial({ color: 0xf2ff3a, emissive: 0x9a8f00, emissiveIntensity: 0.5, roughness: 0.1, clearcoat: 1 });
-  var pupilMat = new THREE.MeshPhysicalMaterial({ color: 0x050b08, roughness: 0.05, clearcoat: 1 });
-  var tongueMat = new THREE.MeshPhysicalMaterial({ color: 0xd4163a, roughness: 0.35, clearcoat: 0.6, sheen: 0.4 });
+  var darkSkin = new THREE.MeshPhysicalMaterial({ color: 0x07271a, roughness: 0.42, clearcoat: 0.55, sheen: 0.4, sheenColor: new THREE.Color(0x1c7a4c), side: THREE.DoubleSide });
+  var fangMat = new THREE.MeshPhysicalMaterial({ color: 0xf2fbf5, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 });
+  var eyeMat = new THREE.MeshPhysicalMaterial({ color: 0xffa019, roughness: 0.07, clearcoat: 1, emissive: 0x7a3c00, emissiveIntensity: 0.55 });
+  var pupilMat = new THREE.MeshPhysicalMaterial({ color: 0x04060a, roughness: 0.03, clearcoat: 1 });
+  var mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x1a0207, roughness: 0.8 });
+  var tongueMat = new THREE.MeshPhysicalMaterial({ color: 0x7d0f2a, roughness: 0.32, clearcoat: 0.7 });
 
-  function taperedTube(curve, segs, radial, radiusAt) {
-    var frames = (function () {
-      var up = new THREE.Vector3(0, 0, 1);
-      var t0 = curve.getTangentAt(0).normalize();
-      var n0 = new THREE.Vector3().crossVectors(up, t0).normalize();
-      var normals = [n0], binormals = [new THREE.Vector3().crossVectors(t0, n0).normalize()];
-      for (var k = 1; k <= segs; k++) {
-        var t1 = curve.getTangentAt(k / segs).normalize();
-        var prevN = normals[k - 1].clone();
-        var proj = prevN.sub(t1.clone().multiplyScalar(prevN.dot(t1))).normalize();
-        normals.push(proj);
-        binormals.push(new THREE.Vector3().crossVectors(t1, proj).normalize());
-      }
-      return { normals: normals, binormals: binormals };
-    })();
-    var pos = [], nor = [], uv = [], idx = [];
-    for (var i = 0; i <= segs; i++) {
-      var t = i / segs;
-      var p = curve.getPointAt(t);
-      var r = radiusAt(t);
-      var N = frames.normals[i], B = frames.binormals[i];
-      for (var j = 0; j <= radial; j++) {
-        var v = j / radial * Math.PI * 2;
-        var nx = Math.cos(v), ny = Math.sin(v);
-        var vx = N.x * nx + B.x * ny, vy = N.y * nx + B.y * ny, vz = N.z * nx + B.z * ny;
-        pos.push(p.x + vx * r, p.y + vy * r, p.z + vz * r);
-        nor.push(vx, vy, vz);
-        uv.push(t * 6, j / radial);
+  /* ---------------- helpers ---------------- */
+  function lerpProfile(t, table) {
+    for (var i = 0; i < table.length - 1; i++) {
+      if (t <= table[i + 1][0]) {
+        var a = table[i], b = table[i + 1];
+        var f = (t - a[0]) / (b[0] - a[0]);
+        f = f * f * (3 - 2 * f);
+        return a[1] + (b[1] - a[1]) * f;
       }
     }
-    for (var i2 = 0; i2 < segs; i2++) {
-      for (var j2 = 0; j2 < radial; j2++) {
-        var a = i2 * (radial + 1) + j2, b = a + radial + 1;
-        idx.push(a, b, a + 1, b, b + 1, a + 1);
+    return table[table.length - 1][1];
+  }
+  function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function superRing(w, h, n, e) {
+    var pts = [];
+    for (var k = 0; k < n; k++) {
+      var a = k / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      pts.push([
+        Math.sign(c) * Math.pow(Math.abs(c), 2 / e) * w,
+        Math.sign(s) * Math.pow(Math.abs(s), 2 / e) * h
+      ]);
+    }
+    return pts;
+  }
+  function shadeFor(sy, h) {
+    var v = Math.max(-1, Math.min(1, sy / (h || 1)));
+    var t = smooth(-0.8, 0.85, v);
+    var k = 0.30 + 0.70 * t;
+    return [k * 0.84, k * 1.0, k * 0.92];
+  }
+  function loft(sections, uvScale, opt) {
+    opt = opt || {};
+    var n = opt.n || 48, pos = [], uv = [], col = [], idx = [];
+    for (var i = 0; i < sections.length; i++) {
+      var s = sections[i], pts = superRing(s.w, s.h, n, s.e || 2.2);
+      for (var k = 0; k < n; k++) {
+        var pt = pts[k];
+        pos.push(
+          s.p.x + s.u.x * pt[0] + s.v.x * pt[1],
+          s.p.y + s.u.y * pt[0] + s.v.y * pt[1],
+          s.p.z + s.u.z * pt[0] + s.v.z * pt[1]);
+        uv.push(k / n, i / (sections.length - 1) * (uvScale || 1));
+        var sh = shadeFor(pt[1], s.h);
+        col.push(sh[0], sh[1], sh[2]);
       }
+    }
+    for (var i2 = 0; i2 < sections.length - 1; i2++) for (var k2 = 0; k2 < n; k2++) {
+      var a = i2 * n + k2, b = i2 * n + (k2 + 1) % n, c = a + n, d = b + n;
+      idx.push(a, c, b, b, c, d);
     }
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx);
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
     return g;
   }
+  function addMesh(geo, mat) {
+    var m = new THREE.Mesh(geo, mat);
+    m.castShadow = true; m.receiveShadow = true;
+    scene.add(m); return m;
+  }
 
-  var pts = [
-    new THREE.Vector3(1.42, -1.30, -0.95),
-    new THREE.Vector3(0.35, -1.55, -0.35),
-    new THREE.Vector3(-1.10, -1.25, 0.45),
-    new THREE.Vector3(-0.70, -0.40, 0.72),
-    new THREE.Vector3(0.05, -0.35, 0.30),
-    new THREE.Vector3(0.42, 0.35, 0.10),
-    new THREE.Vector3(0.12, 1.00, 0.05),
-    new THREE.Vector3(0.0, 1.24, 0.12)
+  /* ---------------- body: two coils, tail inside ---------------- */
+  var pts = [], TURNS = 2.0;
+  for (var i = 0; i <= 72; i++) {
+    var u = i / 72;
+    var th = -Math.PI / 2 + u * TURNS * Math.PI * 2;
+    var r = 0.135 + 0.815 * u;
+    var y = -0.70 + 0.145 * (1 - u) * (1 - u);
+    if (u < 0.10) y -= 0.06 * Math.pow(1 - u / 0.10, 2);
+    pts.push(new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r));
+  }
+  pts.push(new THREE.Vector3(0.00, -0.56, -0.95));
+  pts.push(new THREE.Vector3(0.01, -0.34, -0.78));
+  pts.push(new THREE.Vector3(0.02, -0.06, -0.56));
+  pts.push(new THREE.Vector3(0.01, 0.10, -0.46));
+  pts.push(new THREE.Vector3(0.00, 0.22, -0.42));
+  var spine = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
+
+  var RAD_TABLE = [
+    [0.00, 0.020], [0.06, 0.042], [0.20, 0.070], [0.38, 0.100],
+    [0.55, 0.135], [0.66, 0.162], [0.76, 0.170], [0.86, 0.155],
+    [0.95, 0.140], [1.00, 0.132]
   ];
-  var curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
-  var bodyGeo = taperedTube(curve, 220, 24, function (t) {
-    var r = 0.255;
-    if (t < 0.22) r = 0.02 + (t / 0.22) * 0.235;
-    if (t > 0.70) r = 0.255 - (t - 0.70) * 0.62;
-    return Math.max(0.05, r);
-  });
-  var body = new THREE.Mesh(bodyGeo, skin);
-  scene.add(body);
+  function bodyRadius(t) { return lerpProfile(t, RAD_TABLE); }
 
-  var hoodGroup = new THREE.Group();
-  hoodGroup.position.set(0, 1.26, -0.24);
-  hoodGroup.rotation.x = -0.10;
-  scene.add(hoodGroup);
+  var SEG = 520, RAD = 40;
   (function () {
-    var shape = new THREE.Shape();
-    shape.moveTo(0, 0.58);
-    shape.bezierCurveTo(0.40, 0.60, 0.80, 0.22, 0.66, -0.34);
-    shape.bezierCurveTo(0.48, -0.72, 0.2, -0.82, 0, -0.84);
-    shape.bezierCurveTo(-0.2, -0.82, -0.48, -0.72, -0.62, -0.42);
-    shape.bezierCurveTo(-0.80, 0.22, -0.40, 0.60, 0, 0.58);
-    var geo = new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 24 });
-    geo.center();
-    var hood = new THREE.Mesh(geo, hoodMat);
-    hood.scale.set(1.34, 1.3, 1);
-    hood.position.set(0, 0.02, 0);
-    hood.rotation.y = 0.32;
-    hoodGroup.add(hood);
-
-    var maskShape = new THREE.Shape();
-    maskShape.moveTo(0, 0.34);
-    maskShape.bezierCurveTo(0.26, 0.3, 0.34, 0.02, 0.22, -0.28);
-    maskShape.bezierCurveTo(0.12, -0.46, 0.04, -0.5, 0, -0.5);
-    maskShape.bezierCurveTo(-0.04, -0.5, -0.12, -0.46, -0.22, -0.28);
-    maskShape.bezierCurveTo(-0.34, 0.02, -0.26, 0.3, 0, 0.34);
-    var maskGeo = new THREE.ExtrudeGeometry(maskShape, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 20 });
-    maskGeo.center();
-    var mask = new THREE.Mesh(maskGeo, new THREE.MeshPhysicalMaterial({ color: 0x0d3b25, roughness: 0.5, clearcoat: 0.4 }));
-    mask.scale.set(0.95, 0.95, 1);
-    mask.position.set(0, 0.06, 0.06);
-    mask.rotation.y = 0.32;
-    hoodGroup.add(mask);
+    var fr = (function () {
+      var t0 = spine.getTangentAt(0).normalize();
+      var n0 = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), t0);
+      if (n0.lengthSq() < 0.01) n0.set(1, 0, 0);
+      n0.normalize();
+      var N = [n0], B = [new THREE.Vector3().crossVectors(t0, n0).normalize()];
+      for (var k = 1; k <= SEG; k++) {
+        var t1 = spine.getTangentAt(k / SEG).normalize();
+        var prev = N[k - 1].clone();
+        var pr = prev.sub(t1.clone().multiplyScalar(prev.dot(t1)));
+        if (pr.lengthSq() < 1e-8) pr.copy(N[k - 1]);
+        pr.normalize();
+        N.push(pr); B.push(new THREE.Vector3().crossVectors(t1, pr).normalize());
+      }
+      return { N: N, B: B };
+    })();
+    var pos = [], uv = [], col = [], idx = [];
+    for (var i = 0; i <= SEG; i++) {
+      var t = i / SEG, p = spine.getPointAt(t), N = fr.N[i], B = fr.B[i];
+      var r = bodyRadius(t);
+      for (var k = 0; k < RAD; k++) {
+        var a = k / RAD * Math.PI * 2;
+        var qx = Math.cos(a) * r, qy = Math.sin(a) * r * 0.94;
+        pos.push(p.x + N.x * qx + B.x * qy, p.y + N.y * qx + B.y * qy, p.z + N.z * qx + B.z * qy);
+        uv.push(k / RAD, t * 15);
+        var sh = shadeFor(qy, r);
+        col.push(sh[0], sh[1], sh[2]);
+      }
+    }
+    for (var i2 = 0; i2 < SEG; i2++) for (var k2 = 0; k2 < RAD; k2++) {
+      var a2 = i2 * RAD + k2, b2 = i2 * RAD + (k2 + 1) % RAD, c2 = a2 + RAD, d2 = b2 + RAD;
+      idx.push(a2, c2, b2, b2, c2, d2);
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    addMesh(g, skin);
+    var tip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), skinSolid);
+    tip.position.copy(spine.getPointAt(0)); tip.castShadow = true; scene.add(tip);
   })();
 
-  var hoodMark = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.028, 12, 40), belly);
-  hoodMark.position.set(0, 1.36, -0.10);
-  hoodMark.scale.set(1.35, 1, 1);
-  scene.add(hoodMark);
+  /* ---------------- neck that flares into the hood: one continuous surface ---------------- */
+  var NH = { y0: 0.18, y1: 1.22, NV: 150, NA: 168, RIBS: 8 };
+  var wTab = [[0, 0.130], [0.10, 0.175], [0.22, 0.225], [0.34, 0.285], [0.46, 0.350], [0.58, 0.415], [0.68, 0.465], [0.78, 0.500], [0.86, 0.520], [0.92, 0.520], [0.97, 0.495], [1.0, 0.450]];
+  var dTab = [[0, 0.150], [0.10, 0.165], [0.22, 0.172], [0.34, 0.176], [0.46, 0.174], [0.58, 0.166], [0.68, 0.156], [0.78, 0.146], [0.86, 0.136], [0.92, 0.126], [0.97, 0.112], [1.0, 0.095]];
+  var hoodGroup = new THREE.Group();
+  scene.add(hoodGroup);
+  (function () {
+    var pos = [], uv = [], col = [], idx = [];
+    for (var iv = 0; iv <= NH.NV; iv++) {
+      var v = iv / NH.NV;
+      var W = lerpProfile(v, wTab), D = lerpProfile(v, dTab);
+      var yc = NH.y0 + v * (NH.y1 - NH.y0);
+      var zc = -0.44 + 0.24 * Math.pow(v, 1.25);
+      var ribFade = smooth(0.50, 0.68, v) * (1 - 0.50 * smooth(0.90, 1.0, v));
+      var topFade = smooth(0.70, 1.0, v);
+      for (var ia = 0; ia < NH.NA; ia++) {
+        var a = ia / NH.NA * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        var x = ca * W, z = sa * D;
+        var front = Math.max(0, sa);
+        /* ribs fan down the face of the hood */
+        z += 0.030 * Math.cos(4 * Math.PI * ca) * Math.pow(front, 1.05) * ribFade;
+        /* the hood cups forward and rolls back at the very top */
+        z += 0.045 * ca * ca * v;
+        /* top edge: two rounded lobes with a notch between them */
+        var xn = x / W;
+        var topShape = -0.105 * xn * xn + 0.022 * Math.cos(3 * Math.PI * xn) * Math.pow(Math.abs(xn), 0.6);
+        var y = yc + topShape * topFade;
+        pos.push(x, y, z);
+        uv.push(ia / NH.NA, v * 2.0);
+        var sh = 0.34 + 0.66 * Math.max(0, Math.min(1, sa * 0.5 + 0.5));
+        col.push(sh * 0.86, sh, sh * 0.92);
+      }
+    }
+    for (var iv2 = 0; iv2 < NH.NV; iv2++) for (var ia2 = 0; ia2 < NH.NA; ia2++) {
+      var p1 = iv2 * NH.NA + ia2, p2 = iv2 * NH.NA + (ia2 + 1) % NH.NA, p3 = p1 + NH.NA, p4 = p2 + NH.NA;
+      idx.push(p1, p3, p2, p2, p3, p4);
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    var m = new THREE.Mesh(g, hoodSkin);
+    m.castShadow = true; m.receiveShadow = true;
+    hoodGroup.add(m);
+  })();
 
+  /* ---------------- head ---------------- */
   var head = new THREE.Group();
-  head.position.set(0.0, 1.34, 0.16);
-  head.scale.set(1.12, 1.12, 1.12);
+  head.position.set(0, 1.22, 0.10);
+  head.rotation.set(-0.12, 0.22, 0);
+  head.scale.set(1.62, 1.62, 1.62);
   scene.add(head);
 
-  var skull = new THREE.Mesh(new THREE.SphereGeometry(0.33, 40, 32), skin);
-  skull.scale.set(1.02, 0.8, 1.2);
-  head.add(skull);
+  var HEAD_PROFILE = [
+    [-0.26, 0.022, 0.098, 0.092, 2.8],
+    [-0.16, 0.012, 0.140, 0.118, 2.9],
+    [-0.06, 0.002, 0.162, 0.126, 3.0],
+    [0.04, -0.006, 0.160, 0.120, 3.0],
+    [0.14, -0.014, 0.142, 0.108, 2.9],
+    [0.24, -0.024, 0.118, 0.092, 2.8],
+    [0.34, -0.036, 0.094, 0.076, 2.6],
+    [0.44, -0.048, 0.072, 0.060, 2.4],
+    [0.54, -0.060, 0.052, 0.044, 2.2],
+    [0.62, -0.072, 0.034, 0.030, 2.1]
+  ];
+  function headAt(z) {
+    for (var i = 0; i < HEAD_PROFILE.length - 1; i++) {
+      var a = HEAD_PROFILE[i], b = HEAD_PROFILE[i + 1];
+      if (z <= b[0]) {
+        var f = (z - a[0]) / (b[0] - a[0]);
+        f = f * f * (3 - 2 * f);
+        return {
+          y: a[1] + (b[1] - a[1]) * f,
+          w: a[2] + (b[2] - a[2]) * f,
+          h: a[3] + (b[3] - a[3]) * f,
+          e: a[4] + (b[4] - a[4]) * f
+        };
+      }
+    }
+    var l = HEAD_PROFILE[HEAD_PROFILE.length - 1];
+    return { y: l[1], w: l[2], h: l[3], e: l[4] };
+  }
+  (function () {
+    var secs = HEAD_PROFILE.map(function (p) {
+      return { p: new THREE.Vector3(0, p[1], p[0]), u: new THREE.Vector3(1, 0, 0), v: new THREE.Vector3(0, 1, 0), w: p[2], h: p[3], e: p[4] };
+    });
+    var m = new THREE.Mesh(loft(secs, 2, { n: 60 }), skin);
+    m.castShadow = true; m.receiveShadow = true; head.add(m);
 
-  var snout = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 24), skin);
-  snout.scale.set(0.95, 0.72, 1.15);
-  snout.position.set(0, -0.03, 0.3);
-  head.add(snout);
+    /* mouth line: a thin dark flange following the jaw line around the head */
+    var msecs = [];
+    for (var z = -0.02; z <= 0.615; z += 0.02) {
+      var hp = headAt(z);
+      msecs.push({
+        p: new THREE.Vector3(0, hp.y - hp.h * 0.46, z),
+        u: new THREE.Vector3(1, 0, 0), v: new THREE.Vector3(0, 1, 0),
+        w: hp.w * 1.012, h: 0.0075, e: hp.e
+      });
+    }
+    var mm = new THREE.Mesh(loft(msecs, 1, { n: 56 }), mouthMat);
+    head.add(mm);
 
-  var jaw = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 24), skin);
-  jaw.scale.set(0.86, 0.30, 1.0);
-  jaw.position.set(0, -0.24, 0.24);
-  jaw.rotation.x = 0.78;
-  head.add(jaw);
+    /* dark throat under the jaw so the mouth reads open at the front */
+    var gap = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 18), mouthMat);
+    gap.scale.set(0.92, 0.10, 1.5); gap.position.set(0, -0.072, 0.22);
+    head.add(gap);
 
-  var mouth = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0x2a0710, roughness: 0.6 }));
-  mouth.scale.set(0.92, 0.42, 0.7);
-  mouth.position.set(0, -0.2, 0.26);
-  head.add(mouth);
+    [-1, 1].forEach(function (s) {
+      var hp = headAt(0.03);
+      /* socket ring set into the skull */
+      var socket = new THREE.Mesh(new THREE.SphereGeometry(0.044, 24, 18), darkSkin);
+      socket.scale.set(0.62, 0.94, 1.0);
+      socket.position.set(s * hp.w * 0.90, hp.y + hp.h * 0.30, 0.030);
+      socket.rotation.y = s * -0.26;
+      head.add(socket);
 
-  [-1, 1].forEach(function (s) {
-    var fang = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.36, 18), fangMat);
-    fang.position.set(s * 0.11, -0.30, 0.33);
-    fang.rotation.x = 0.18;
-    fang.rotation.z = s * 0.08;
-    head.add(fang);
+      /* amber eye with a vertical black slit */
+      var eye = new THREE.Mesh(new THREE.SphereGeometry(0.033, 28, 22), eyeMat);
+      eye.scale.set(0.66, 1.0, 1.0);
+      eye.position.set(s * hp.w * 0.955, hp.y + hp.h * 0.30, 0.034);
+      eye.rotation.set(0, s * -0.26, s * 0.30);
+      head.add(eye);
 
-    var eye = new THREE.Mesh(new THREE.SphereGeometry(0.088, 28, 22), eyeMat);
-    eye.position.set(s * 0.215, 0.075, 0.305);
-    eye.scale.set(1, 0.86, 0.86);
-    head.add(eye);
+      var pupil = new THREE.Mesh(new THREE.SphereGeometry(0.026, 20, 16), pupilMat);
+      pupil.scale.set(0.14, 1.0, 0.22);
+      pupil.position.set(s * hp.w * 1.02, hp.y + hp.h * 0.30, 0.040);
+      pupil.rotation.set(0, s * -0.26, s * 0.30);
+      head.add(pupil);
 
-    var pupil = new THREE.Mesh(new THREE.SphereGeometry(0.052, 20, 16), pupilMat);
-    pupil.scale.set(0.32, 1, 0.55);
-    pupil.position.set(s * 0.255, 0.075, 0.345);
-    head.add(pupil);
+      /* nostril */
+      var no = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 10), darkSkin);
+      no.scale.set(1, 0.8, 1.5);
+      no.position.set(s * 0.026, -0.040, 0.600);
+      head.add(no);
 
-    var brow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.028, 0.07), skin);
-    brow.position.set(s * 0.19, 0.155, 0.30);
-    brow.rotation.z = s * 0.34;
-    brow.rotation.y = s * -0.18;
-    head.add(brow);
-  });
+      /* fang from the upper jaw */
+      var fc = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(s * 0.040, -0.058, 0.500),
+        new THREE.Vector3(s * 0.042, -0.092, 0.492),
+        new THREE.Vector3(s * 0.038, -0.118, 0.480)
+      ]);
+      var f = new THREE.Mesh(new THREE.TubeGeometry(fc, 16, 0.0115, 10, false), fangMat);
+      f.castShadow = true; head.add(f);
+      var ft = new THREE.Mesh(new THREE.ConeGeometry(0.0115, 0.030, 12), fangMat);
+      ft.position.set(s * 0.038, -0.130, 0.477); ft.rotation.x = Math.PI; head.add(ft);
 
-  var tongueCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, -0.16, 0.44),
-    new THREE.Vector3(0, -0.2, 0.66),
-    new THREE.Vector3(0, -0.22, 0.84)
-  ]);
-  head.add(new THREE.Mesh(new THREE.TubeGeometry(tongueCurve, 24, 0.018, 8, false), tongueMat));
-  [-1, 1].forEach(function (s) {
-    var forkCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.22, 0.82),
-      new THREE.Vector3(s * 0.05, -0.235, 0.93),
-      new THREE.Vector3(s * 0.09, -0.25, 1.0)
+      /* smaller teeth behind each fang */
+      for (var k = 0; k < 3; k++) {
+        var tth = new THREE.Mesh(new THREE.ConeGeometry(0.0055, 0.016, 8), fangMat);
+        tth.position.set(s * (0.038 - k * 0.005), -0.064, 0.430 - k * 0.075);
+        tth.rotation.x = Math.PI;
+        head.add(tth);
+      }
+    });
+
+    /* forked tongue slipping out between the fangs */
+    var tg = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.076, 0.44),
+      new THREE.Vector3(0, -0.108, 0.54),
+      new THREE.Vector3(0, -0.130, 0.60)
     ]);
-    head.add(new THREE.Mesh(new THREE.TubeGeometry(forkCurve, 16, 0.013, 8, false), tongueMat));
-  });
+    head.add(new THREE.Mesh(new THREE.TubeGeometry(tg, 20, 0.0082, 8, false), tongueMat));
+    [-1, 1].forEach(function (s) {
+      var fk = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.130, 0.596),
+        new THREE.Vector3(s * 0.017, -0.142, 0.636),
+        new THREE.Vector3(s * 0.030, -0.148, 0.664)
+      ]);
+      head.add(new THREE.Mesh(new THREE.TubeGeometry(fk, 12, 0.0052, 8, false), tongueMat));
+    });
+  })();
 
-  scene.add(new THREE.HemisphereLight(0xd9fff0, 0x0a1a12, 0.55));
-  var key = new THREE.DirectionalLight(0xffffff, 3.1); key.position.set(3.2, 4.4, 4.6); scene.add(key);
-  var rim = new THREE.DirectionalLight(0x6fffc0, 2.4); rim.position.set(-4, 2.4, -3.4); scene.add(rim);
-  var fill = new THREE.DirectionalLight(0x8fd8ff, 1.1); fill.position.set(-2.6, -1.2, 3.2); scene.add(fill);
-  var kick = new THREE.PointLight(0xb8ffe0, 6, 8); kick.position.set(0.4, 0.2, 2.6); scene.add(kick);
-  var side = new THREE.DirectionalLight(0x9effc8, 1.6); side.position.set(4.5, 0.6, 1.6); scene.add(side);
-  var under = new THREE.DirectionalLight(0x0a2a1c, 0.8); under.position.set(0, -4, 2); scene.add(under);
+  /* ---------------- light ---------------- */
+  scene.add(new THREE.AmbientLight(0x9fd8bb, 0.20));
+  var key = new THREE.DirectionalLight(0xfff4e2, 3.6);
+  key.position.set(-3.2, 5.0, 3.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.near = 0.5; key.shadow.camera.far = 20;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+  key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
+  key.shadow.bias = -0.0012; key.shadow.normalBias = 0.02;
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0x9fe4ff, 3.6); rim.position.set(4.4, 1.8, -2.4); scene.add(rim);
+  var rim2 = new THREE.DirectionalLight(0x7fd6ff, 1.9); rim2.position.set(-2.6, 2.4, -3.6); scene.add(rim2);
+  var fill = new THREE.DirectionalLight(0xbfe6ff, 0.40); fill.position.set(2.4, -0.6, 2.6); scene.add(fill);
+  var bounce = new THREE.DirectionalLight(0x2f6b52, 0.28); bounce.position.set(0.4, -3.0, 1.6); scene.add(bounce);
 
-  scene.rotation.y = -0.22;
+  /* ---------------- framing ---------------- */
+  function frame(obj, dirVec, margin) {
+    var box = new THREE.Box3().setFromObject(obj);
+    var center = box.getCenter(new THREE.Vector3());
+    var radius = box.getSize(new THREE.Vector3()).length() * 0.5;
+    var dir = dirVec.clone().normalize();
+    var dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * margin;
+    camera.position.copy(center).add(dir.multiplyScalar(dist));
+    camera.lookAt(center);
+    camera.updateProjectionMatrix();
+  }
+  if (SHOT === "head") frame(head, new THREE.Vector3(0.50, 0.16, 1.0), 1.10);
+  else frame(scene, new THREE.Vector3(0.92, 0.20, 0.62), 1.04);
   renderer.render(scene, camera);
-  window.__rendered = true;
-  document.title = "rendered";
+  document.title = "ready";
 })();
 </script>
 </body></html>

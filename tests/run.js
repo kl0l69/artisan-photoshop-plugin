@@ -899,14 +899,6 @@ test("3d snake: rendered pngs shipped with alpha and used in the ui", "dev.logo"
   return "1024 + 512 alpha renders, 48px icon";
 });
 
-test("registry: tested features are backed by a passing test", "core", () => {
-  const covered = new Set(results.filter(r => r.ok && r.feature).map(r => r.feature));
-  const claimed = registry.all().filter(f => f.status === "tested");
-  const unsupported = claimed.filter(f => !covered.has(f.id) && !covered.has(f.module));
-  assert(unsupported.length === 0, "claimed tested without a test: " + unsupported.map(f => f.id).join(","));
-  return claimed.length + " features marked tested, all covered";
-});
-
 
 /* ---------- appearance and developer contact (v1.0.2) ---------- */
 test("themes: five surfaces and four accents are defined", "core", () => {
@@ -979,6 +971,20 @@ test("version: manifest, package, panel and status bar agree", "core", () => {
     } catch (err) {
       results.push({ name: t.name, ok: false, detail: String(err && err.message || err), feature: t.feature });
     }
+  }
+  /* meta-test: it reads every other result, so it has to run after the queue,
+     never inside it - otherwise a feature whose test sits later in the file
+     looks unsupported and the suite reports a false failure */
+  try {
+    const coveredSet = new Set(results.filter(r => r.ok && r.feature).map(r => r.feature));
+    const claimed = registry.all().filter(f => f.status === "tested");
+    const unsupported = claimed.filter(f => !coveredSet.has(f.id) && !coveredSet.has(f.module));
+    if (unsupported.length) throw new Error("claimed tested without a test: " + unsupported.map(f => f.id).join(","));
+    results.push({ name: "registry: tested features are backed by a passing test", ok: true,
+      detail: claimed.length + " features marked tested, all covered", feature: "core" });
+  } catch (err) {
+    results.push({ name: "registry: tested features are backed by a passing test", ok: false,
+      detail: String(err && err.message || err), feature: "core" });
   }
   const asJson = process.argv.indexOf("--json") >= 0;
   const passed = results.filter(r => r.ok).length;

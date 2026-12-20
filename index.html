@@ -10,6 +10,35 @@
   <link rel="stylesheet" href="styles/modules.css" />
 </head>
 <body>
+  <script>
+  /* Runs before every other script. If anything fails to load or throws while
+     booting, the panel shows the error instead of an empty window. */
+  (function () {
+    function paint(msg) {
+      try {
+        var el = document.getElementById("bootError");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "bootError";
+          el.setAttribute("style", "position:absolute;left:0;top:0;right:0;z-index:99999;" +
+            "max-height:45%;overflow:auto;padding:10px 12px;background:#2a1414;color:#ffb4a2;" +
+            "font:12px/1.5 monospace;direction:ltr;text-align:left;white-space:pre-wrap");
+          (document.body || document.documentElement).appendChild(el);
+        }
+        el.textContent += (el.textContent ? "\n" : "") + msg;
+      } catch (e) {}
+    }
+    window.ARTISAN_BOOT_ERROR = paint;
+    window.addEventListener("error", function (ev) {
+      paint("Error: " + (ev.message || ev.error || "unknown") +
+        (ev.filename ? "\n  at " + ev.filename + ":" + (ev.lineno || 0) : ""));
+    });
+    window.addEventListener("unhandledrejection", function (ev) {
+      var r = ev.reason;
+      paint("Unhandled promise: " + ((r && (r.stack || r.message)) || r));
+    });
+  })();
+  </script>
   <div class="app" id="app">
     <header class="hdr">
       <button class="hdr__menu btn btn--icon" id="btnSidebar" title="القائمة" aria-label="القائمة">
@@ -61,7 +90,7 @@
       <div class="statusbar__right">
         <span class="statusbar__item" id="statusSel">0 عنصر</span>
         <span class="statusbar__sep"></span>
-        <span class="statusbar__item" id="statusVer">v1.1.4</span>
+        <span class="statusbar__item" id="statusVer">v1.1.5</span>
       </div>
     </footer>
   </div>

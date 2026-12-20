@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"><title>artisan cobra mark</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
+<body>
+<script src="../node_modules/three/build/three.min.js"></script>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search);
+  var SIZE = parseInt(Q.get("size") || "2048", 10);
+  var SHOT = Q.get("shot") || "hero";
+
+  var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setSize(SIZE, SIZE); renderer.setPixelRatio(1);
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (renderer.outputColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(20, 1, 0.05, 200);
+
+  /* ---------- materials ---------- */
+  var emerald = new THREE.MeshStandardMaterial({ color: 0x12795a, metalness: 0.30, roughness: 0.34 });
+  var emeraldRib = new THREE.MeshStandardMaterial({ color: 0x1f9b70, metalness: 0.30, roughness: 0.30 });
+  var emeraldHead = new THREE.MeshStandardMaterial({ color: 0x12795a, metalness: 0.34, roughness: 0.28 });
+  var emeraldDeep = new THREE.MeshStandardMaterial({ color: 0x0a4534, metalness: 0.30, roughness: 0.42 });
+  var amber = new THREE.MeshStandardMaterial({ color: 0xffb52e, metalness: 0.10, roughness: 0.22, emissive: 0x8a4c00, emissiveIntensity: 0.45 });
+  var slitMat = new THREE.MeshStandardMaterial({ color: 0x08090a, metalness: 0.0, roughness: 0.55 });
+  var ivory = new THREE.MeshStandardMaterial({ color: 0xf3ead2, metalness: 0.0, roughness: 0.42 });
+  var darkSkin = new THREE.MeshStandardMaterial({ color: 0x07352a, metalness: 0.25, roughness: 0.5 });
+
+  /* ---------- shape helpers ---------- */
+  function smoothShape(pts, closed, seg) {
+    var v = pts.map(function (p) { return new THREE.Vector3(p[0], p[1], 0); });
+    var curve = new THREE.CatmullRomCurve3(v, !!closed, "catmullrom", 0.5);
+    var sp = curve.getPoints(seg);
+    return new THREE.Shape(sp.map(function (p) { return new THREE.Vector2(p.x, p.y); }));
+  }
+  function fullOutline(right) {
+    var out = right.slice();
+    for (var i = right.length - 2; i >= 1; i--) out.push([-right[i][0], right[i][1]]);
+    return out;
+  }
+  function extrude(shape, depth, bevel, mat) {
+    var g = new THREE.ExtrudeGeometry(shape, {
+      depth: depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
+      bevelSegments: 3, curveSegments: 18, steps: 1
+    });
+    g.computeVertexNormals();
+    var m = new THREE.Mesh(g, mat);
+    m.castShadow = true; m.receiveShadow = true;
+    return m;
+  }
+
+  var root = new THREE.Group();
+  scene.add(root);
+
+  /* ---------- hood (wide shield, notched rim) ---------- */
+  var hoodR = [
+    [0.00, -0.06], [0.13, -0.06], [0.20, 0.02], [0.23, 0.14], [0.28, 0.26],
+    [0.40, 0.36], [0.58, 0.45], [0.74, 0.53], [0.86, 0.62], [0.94, 0.73],
+    [0.93, 0.86], [0.85, 0.96], [0.77, 0.885], [0.71, 1.045], [0.61, 0.955],
+    [0.51, 1.115], [0.41, 1.02], [0.30, 1.185], [0.18, 1.235], [0.08, 1.29],
+    [0.00, 1.32]
+  ];
+  var hood = extrude(smoothShape(fullOutline(hoodR), true, 260), 0.16, 0.022, emerald);
+  root.add(hood);
+
+  /* ---------- hood ribs: thin ridges running down the hood face ---------- */
+  var ribX = [-0.45, -0.30, -0.15, 0.0, 0.15, 0.30, 0.45];
+  for (var i = 0; i < ribX.length; i++) {
+    var rx = ribX[i];
+    var tall = 0.80 - Math.abs(rx) * 0.62;
+    var w0 = 0.030, w1 = 0.021;
+    var local = [
+      [-w0, 0.0], [w0, 0.0], [w1, tall], [0.0, tall + 0.05], [-w1, tall]
+    ];
+    var rib = extrude(smoothShape(local, true, 60), 0.026, 0.007, emeraldRib);
+    rib.position.set(rx, 0.30, 0.160);
+    rib.rotation.z = -rx * 0.62;
+    root.add(rib);
+  }
+
+  /* ---------- head: angular wedge, wider at the jaw ---------- */
+  var headR = [
+    [0.00, 1.02], [0.075, 1.05], [0.115, 1.13], [0.145, 1.22], [0.175, 1.31],
+    [0.225, 1.40], [0.255, 1.50], [0.230, 1.60], [0.165, 1.66], [0.065, 1.69],
+    [0.00, 1.69]
+  ];
+  var head = extrude(smoothShape(fullOutline(headR), true, 200), 0.20, 0.020, emeraldHead);
+  head.position.z = 0.10;
+  root.add(head);
+
+  /* brow ridge: hard shadow over the eyes */
+  for (var b = -1; b <= 1; b += 2) {
+    var browR = [[0.00, 0.00], [0.13, 0.028], [0.15, 0.062], [0.11, 0.078], [0.00, 0.052]];
+    var brow = extrude(smoothShape(browR, true, 80), 0.050, 0.010, emeraldHead);
+    brow.position.set(b * 0.075, 1.487, 0.285);
+    brow.scale.x = b;
+    brow.rotation.z = b * 0.10;
+    root.add(brow);
+  }
+
+  /* mouth line: dark inset groove across the snout */
+  var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.235, 0.020, 0.035), slitMat);
+  mouth.position.set(0, 1.098, 0.300); mouth.castShadow = true;
+  root.add(mouth);
+
+  /* eyes: amber with a black slit, angled down toward the snout */
+  for (var s = -1; s <= 1; s += 2) {
+    var socket = new THREE.Mesh(new THREE.SphereGeometry(0.066, 24, 18), darkSkin);
+    socket.position.set(s * 0.152, 1.432, 0.288);
+    socket.scale.set(1, 1, 0.55); socket.castShadow = true; root.add(socket);
+
+    var eye = new THREE.Mesh(new THREE.SphereGeometry(0.050, 30, 24), amber);
+    eye.position.set(s * 0.154, 1.430, 0.315);
+    eye.scale.set(1.06, 0.96, 0.62); eye.castShadow = true; root.add(eye);
+
+    var pupil = new THREE.Mesh(new THREE.SphereGeometry(0.032, 18, 14), slitMat);
+    pupil.position.set(s * 0.158, 1.427, 0.345);
+    pupil.scale.set(0.34, 1.05, 0.30);
+    pupil.rotation.z = s * 0.30;
+    root.add(pupil);
+  }
+
+  /* fangs from the upper jaw */
+  for (var s2 = -1; s2 <= 1; s2 += 2) {
+    var fang = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.105, 12), ivory);
+    fang.position.set(s2 * 0.058, 1.040, 0.302);
+    fang.rotation.x = Math.PI; fang.rotation.z = s2 * 0.06;
+    fang.castShadow = true; root.add(fang);
+  }
+
+  /* ---------- neck into the coil ---------- */
+  var neckR = [[0.00, 0.10], [0.175, 0.06], [0.180, -0.14], [0.160, -0.30], [0.120, -0.44], [0.00, -0.47]];
+  var neck = extrude(smoothShape(fullOutline(neckR), true, 120), 0.16, 0.018, emerald);
+  neck.position.z = -0.01;
+  root.add(neck);
+
+  /* two coils lying at the base, tail tapering inward */
+  var coil1 = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.086, 22, 96), emeraldDeep);
+  coil1.position.set(0, -0.64, -0.06);
+  coil1.rotation.x = 1.02; coil1.castShadow = true; coil1.receiveShadow = true;
+  root.add(coil1);
+
+  var coil2 = new THREE.Mesh(new THREE.TorusGeometry(0.335, 0.068, 20, 84), emeraldDeep);
+  coil2.position.set(0.02, -0.60, 0.07);
+  coil2.rotation.x = 1.02; coil2.castShadow = true; coil2.receiveShadow = true;
+  root.add(coil2);
+
+  var tailPts = [];
+  for (var k = 0; k <= 40; k++) {
+    var t = k / 40, ang = Math.PI * 1.05 + t * Math.PI * 1.55, rad = 0.235 * (1 - 0.82 * t);
+    tailPts.push(new THREE.Vector3(Math.cos(ang) * rad + 0.02, -0.595 + Math.sin(ang) * rad * 0.30, 0.11 + t * 0.03));
+  }
+  var tailCurve = new THREE.CatmullRomCurve3(tailPts);
+  var tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 60, 0.046, 12, false), emeraldDeep);
+  tail.castShadow = true; root.add(tail);
+
+  /* ---------- light ---------- */
+  scene.add(new THREE.HemisphereLight(0x1e4f40, 0x05100c, 0.55));
+
+  var key = new THREE.DirectionalLight(0xffffff, 2.95);
+  key.position.set(-4.3, 3.3, 2.7);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -2.4; key.shadow.camera.right = 2.4;
+  key.shadow.camera.top = 2.4; key.shadow.camera.bottom = -2.4;
+  key.shadow.camera.near = 0.5; key.shadow.camera.far = 16;
+  key.shadow.bias = -0.0009; key.shadow.radius = 3;
+  scene.add(key);
+
+  var rim = new THREE.DirectionalLight(0x9fd8ff, 2.15);
+  rim.position.set(2.6, 1.5, -3.4);
+  scene.add(rim);
+
+  var rim2 = new THREE.DirectionalLight(0x8fd0ff, 1.15);
+  rim2.position.set(-2.4, 2.2, -3.0);
+  scene.add(rim2);
+
+  var face = new THREE.DirectionalLight(0xbfe6d6, 0.85);
+  face.position.set(2.8, 1.2, 3.4);
+  scene.add(face);
+
+  var fill = new THREE.DirectionalLight(0x2f7d63, 0.55);
+  fill.position.set(1.6, -1.6, 3.2);
+  scene.add(fill);
+
+  /* ---------- camera ---------- */
+  function frame(dir, look, fit) {
+    var box = new THREE.Box3().setFromObject(root);
+    var sphere = box.getBoundingSphere(new THREE.Sphere());
+    var d = new THREE.Vector3(dir[0], dir[1], dir[2]).normalize();
+    var dist = sphere.radius / Math.tan((camera.fov * Math.PI / 180) / 2) * (fit || 1.06);
+    camera.position.copy(new THREE.Vector3(look[0], look[1], look[2]).add(d.multiplyScalar(dist)));
+    camera.lookAt(look[0], look[1], look[2]);
+    camera.updateProjectionMatrix();
+  }
+
+  if (SHOT === "head") frame([0.30, 0.10, 1.0], [0.0, 1.22, 0.10], 0.72);
+  else frame([0.30, 0.10, 1.0], [0.0, 0.42, 0.0], 1.02);
+
+  renderer.render(scene, camera);
+  document.title = "ready";
+})();
+</script>
+</body></html>

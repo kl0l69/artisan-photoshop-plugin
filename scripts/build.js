@@ -61,6 +61,29 @@ try {
     "import shutil,sys; shutil.make_archive(sys.argv[1], 'zip', sys.argv[2])",
     zipPath.replace(/\.zip$/, ""), distDir], { stdio: "inherit" });
 }
+/* the .ccx installer: the same files with the plugin at the archive root,
+   which is what Creative Cloud Desktop expects when the file is double-clicked */
+const ccxName = "ARTISAN-" + version + ".ccx";
+const ccxPath = path.join(distDir, ccxName);
+let ccxOk = true;
+try {
+  execFileSync("zip", ["-qr", ccxPath, "."], { cwd: stage, stdio: "inherit" });
+} catch (e) {
+  ccxOk = false;
+  execFileSync("python3", ["-c",
+    "import os,sys,zipfile\n" +
+    "out,src=sys.argv[1],sys.argv[2]\n" +
+    "with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:\n" +
+    "    for r,d,fs in os.walk(src):\n" +
+    "        for f in fs:\n" +
+    "            p=os.path.join(r,f)\n" +
+    "            z.write(p,os.path.relpath(p,src))",
+    ccxPath, stage], { stdio: "inherit" });
+}
+
 const size = fs.existsSync(zipPath) ? fs.statSync(zipPath).size : 0;
+const ccxSize = fs.existsSync(ccxPath) ? fs.statSync(ccxPath).size : 0;
 console.log("built " + path.relative(root, zipPath) + " (" + (size / 1024).toFixed(1) + " KB, " + files + " files)" +
   (zipOk ? "" : " [python zip]"));
+console.log("built " + path.relative(root, ccxPath) + " (" + (ccxSize / 1024).toFixed(1) + " KB, plugin at archive root)" +
+  (ccxOk ? "" : " [python zip]"));
