@@ -4,9 +4,13 @@
   var A = window.ARTISAN, D = A.dom, C = A.controls, UI = A.ui;
 
   function mount(root, ctx) {
+    /* start from a font that is actually installed here, not from a guess */
+    var installedFonts = A.typography.ARABIC_FONTS.filter(function (f) {
+      return ctx.fontInstalled && ctx.fontInstalled(f.family);
+    });
     var st = {
       text: "التصميم الجيد ليس ما يبدو جميلًا فقط، بل ما يعمل بوضوح وسهولة",
-      font: "Cairo", size: 40, lineHeight: 1.75, tracking: 0, align: "right",
+      font: installedFonts.length ? installedFonts[0].family : "Cairo", size: 40, lineHeight: 1.75, tracking: 0, align: "right",
       justify: false, effect: "none", color: "#f2f5fa", maxWidth: 640
     };
     var wrap = D.el("div", { class: "page page--type" });
