@@ -143,10 +143,13 @@
 
     function write() {
       if (!ctx.ps.hasDocument()) ctx.ps.createDocument({ width: 1600, height: 1200 });
-      var res = ctx.ps.createTextLayer({ text: st.text, font: st.font, size: st.size,
-        color: st.color, direction: "rtl", align: st.align });
-      ctx.recent({ title: "نص عربي: " + st.text.slice(0, 20), kind: "الخطوط" });
-      UI.toast(res && res.id ? "تم إنشاء طبقة نص" : "تعذّر إنشاء الطبقة", res && res.id ? "ok" : "warn");
+      ctx.ps.createTextLayer({ text: st.text, font: A.typography.postscriptName(st.font), size: st.size,
+        color: st.color, direction: "rtl", align: st.align })
+        .then(function (res) {
+          ctx.recent({ title: "نص عربي: " + st.text.slice(0, 20), kind: "الخطوط" });
+          UI.toast(res && res.id ? "تم إنشاء طبقة نص بالخط " + st.font : "تعذّر إنشاء الطبقة",
+            res && res.id ? "ok" : "warn", 3000);
+        });
     }
 
     ctx.inspector(D.el("div", { class: "insp" }, [

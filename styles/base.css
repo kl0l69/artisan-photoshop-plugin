@@ -109,3 +109,11 @@ button { font: inherit; color: inherit; }
   .hdr__doc { max-width: 46%; font-size: 10px; }
   .page__actions .btn { padding: 0 8px; }
 }
+
+/* "حركات الواجهة" off: transitions and animations stop, layout untouched */
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}

@@ -894,9 +894,18 @@ test("3d snake: rendered pngs shipped with alpha and used in the ui", "dev.logo"
   const icon = fs.readFileSync(path.join(__dirname, "..", "icons/dark.png"));
   assert(isPng(icon), "panel icon is not a png");
   const i = size(icon);
-  eq(i.w, 48, "panel icon width");
+  eq(i.w, 24, "panel icon 1x width");
   assert(i.colorType === 6, "panel icon needs alpha");
-  return "1024 + 512 alpha renders, 48px icon";
+  const icon2 = fs.readFileSync(path.join(__dirname, "..", "icons", "dark@2x.png"));
+  eq(size(icon2).w, 48, "panel icon 2x width");
+  const mf = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "manifest.json"), "utf8"));
+  mf.icons.concat(mf.entrypoints[0].icons || []).forEach(ic => {
+    eq(ic.width, 24, "declared icon width must match the 1x file");
+    assert(Array.isArray(ic.scale) && ic.scale.indexOf(2) >= 0, "icon must declare a 2x scale");
+    assert(fs.existsSync(path.join(__dirname, "..", ic.path.replace(/\.png$/, "@2x.png"))),
+      "missing @2x file for " + ic.path);
+  });
+  return "1024 + 512 alpha renders, 24/48px icon pair";
 });
 
 

@@ -5,6 +5,7 @@
 
   function mount(root, ctx) {
     var st = { policy: "rename", op: "texture", count: 10, preset: "ig-post", format: "png" };
+    var outFolder = null;
     var queue = A.batch.createQueue({ policy: st.policy });
     var logHost = D.el("div", { class: "batch-log" });
     var progress = UI.progress(0, "0 / 0");
@@ -16,7 +17,7 @@
         D.el("p", { class: "page__sub", text: "طابور حقيقي بإيقاف واستئناف وإلغاء وإعادة محاولة وسياسة تسمية" })]),
       D.el("div", { class: "page__actions" }, [
         C.button({ label: "اختبار ضغط", icon: "bolt", onClick: stress }),
-        C.button({ label: "تشغيل", icon: "play", variant: "primary", onClick: function () { queue.start(); } })
+        C.button({ label: "تشغيل", icon: "play", variant: "primary", onClick: startRun })
       ])
     ]));
 
@@ -71,6 +72,19 @@
       }
     });
 
+    /* one folder for the run, then the queue writes a real file per job */
+    async function startRun() {
+      if (!queue.state.jobs.length) { UI.toast("أضف مهام أولًا", "warn"); return; }
+      if (A.files.pickFolder) {
+        try { outFolder = await A.files.pickFolder(); }
+        catch (e) { outFolder = null; }
+        if (outFolder === null) {
+          UI.toast("لم تختر مجلدًا للحفظ، فسيعمل الطابور بلا حفظ", "warn", 4000);
+        }
+      }
+      queue.start();
+    }
+
     function workFor(index, total) {
       return async function (jobCtx) {
         var preset = A.exporter.preset(st.preset);
@@ -89,7 +103,8 @@
         }
         out = A.exporter.resize(out, Math.min(preset.width, 400), Math.min(preset.height, 400), "cover");
         var bytes = A.png.encode(out.data, out.w, out.h);
-        return { name: jobCtx.job.name, bytes: bytes.length };
+        var saved = await A.files.saveBinaryTo(outFolder, jobCtx.job.name, bytes);
+        return { name: jobCtx.job.name, bytes: bytes.length, path: saved && saved.path, saved: !!(saved && saved.ok) };
       };
     }
 

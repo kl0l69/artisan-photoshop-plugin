@@ -8,12 +8,22 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (log, errors) {
   "use strict";
 
-  var impl = null, kind = "simulator";
+  var impl = null, kind = "simulator", degraded = false;
+  var chain = Promise.resolve();
   var G = typeof globalThis !== "undefined" ? globalThis : this;
 
   function simulatorModule() {
     if (typeof module === "object" && module.exports && typeof require === "function") return require("./simulator.js");
     return G.ARTISAN && G.ARTISAN.simulator;
+  }
+
+  /* the <script> tag in index.html already built the real backend as
+     ARTISAN.psUxp. A relative require() does not resolve the same way inside a
+     UXP panel, so the loaded global always wins and require() is only a
+     fallback for other hosts. */
+  function realModule() {
+    if (G.ARTISAN && G.ARTISAN.psUxp) return G.ARTISAN.psUxp;
+    try { if (typeof require === "function") return require("./ps-uxp.js"); } catch (e) { return null; }
   }
 
   function detect() {
@@ -29,16 +39,20 @@
   function init(options) {
     options = options || {};
     kind = options.force || detect();
+    impl = null;
+    degraded = false;
     if (kind === "uxp") {
-      try { impl = require("./ps-uxp.js"); }
-      catch (e) { log.error("photoshop", "تعذّر تحميل واجهة فوتوشوب، تم التحويل إلى المحاكي", String(e)); kind = "simulator"; }
+      impl = realModule();
+      if (!impl) {
+        /* Photoshop is here but the real backend is not: never pretend quietly */
+        kind = "simulator";
+        degraded = true;
+        log.error("photoshop", "فوتوشوب موجود لكن الواجهة الحقيقية لم تُحمَّل — يعمل المحاكي المحلي");
+      }
     }
-    if (!impl || kind === "simulator") {
-      impl = simulatorModule();
-      kind = "simulator";
-    }
+    if (!impl) { impl = simulatorModule(); kind = "simulator"; }
     if (!impl) throw new Error("تعذّر تحميل محرك المستند المحلي");
-    log.info("photoshop", "backend=" + kind);
+    log.info("photoshop", "backend=" + kind + (degraded ? " (degraded)" : ""));
     return kind;
   }
 
@@ -55,27 +69,73 @@
     return b.api[name].apply(b.api, args || []);
   }
 
+  /* One queue for every document mutation. A call that creates the document
+     finishes before the call that inserts into it, so pressing "insert" with no
+     document open cannot race the document creation any more. */
+  function enqueue(task) {
+    var run = chain.then(task, task);
+    chain = run.then(function () {}, function () {});
+    return run.then(function (value) { return value; }, function (err) {
+      var msg = (err && err.message) || String(err);
+      log.error("photoshop", msg);
+      if (api.onError) { try { api.onError(msg); } catch (e) {} }
+      return { ok: false, error: msg };
+    });
+  }
+
+  function ensureDoc(opts) {
+    if (impl && impl.getDocument && impl.getDocument()) return Promise.resolve(impl.getDocument());
+    return Promise.resolve(call("createDocument", [opts || {}])).then(function () { return impl.getDocument(); });
+  }
+
   var api = {
     init: init,
     backend: backend,
+    onError: null,
     isPhotoshop: function () { return (impl ? kind : init()) === "uxp"; },
+    isDegraded: function () { if (!impl) init(); return degraded; },
     capabilities: function () { return impl ? impl.capabilities() : {}; },
     hasDocument: function () { return !!(impl && impl.getDocument && impl.getDocument()); },
     getDocument: function () { return impl && impl.getDocument ? impl.getDocument() : null; },
     listLayers: function () { return impl && impl.listLayers ? impl.listLayers() : []; },
-    createPixelLayer: function (buf, opts) { return call("createPixelLayer", [buf, opts]); },
-    applyToActiveLayer: function (fn, opts) { return call("applyToActiveLayer", [fn, opts]); },
-    createTextLayer: function (opts) { return call("createTextLayer", [opts]); },
-    createGuide: function (opts) { return call("createGuide", [opts]); },
-    createDocument: function (opts) { return call("createDocument", [opts]); },
-    selectionBounds: function () { return impl && impl.selectionBounds ? impl.selectionBounds() : null; },
     activeLayer: function () { return impl && impl.activeLayer ? impl.activeLayer() : null; },
-    setBlendMode: function (id, mode) { return call("setBlendMode", [id, mode]); },
-    setOpacity: function (id, value) { return call("setOpacity", [id, value]); },
-    deleteLayer: function (id) { return call("deleteLayer", [id]); },
-    saveAs: function (opts) { return call("saveAs", [opts]); },
+    selectionBounds: function () { return impl && impl.selectionBounds ? impl.selectionBounds() : null; },
     notify: function (msg) { if (impl && impl.notify) impl.notify(msg); },
-    modal: function (label, fn) { return impl && impl.modal ? impl.modal(label, fn) : fn(); }
+    modal: function (label, fn) { return impl && impl.modal ? impl.modal(label, fn) : fn(); },
+
+    createDocument: function (opts) {
+      return enqueue(function () { return call("createDocument", [opts]); });
+    },
+    createPixelLayer: function (buf, opts) {
+      return enqueue(function () {
+        return ensureDoc().then(function () { return call("createPixelLayer", [buf, opts]); });
+      });
+    },
+    createTextLayer: function (opts) {
+      return enqueue(function () {
+        return ensureDoc().then(function () { return call("createTextLayer", [opts]); });
+      });
+    },
+    createGuide: function (opts) {
+      return enqueue(function () {
+        return ensureDoc().then(function () { return call("createGuide", [opts]); });
+      });
+    },
+    applyToActiveLayer: function (fn, opts) {
+      return enqueue(function () { return call("applyToActiveLayer", [fn, opts]); });
+    },
+    setBlendMode: function (id, mode) {
+      return enqueue(function () { return call("setBlendMode", [id, mode]); });
+    },
+    setOpacity: function (id, value) {
+      return enqueue(function () { return call("setOpacity", [id, value]); });
+    },
+    deleteLayer: function (id) {
+      return enqueue(function () { return call("deleteLayer", [id]); });
+    },
+    saveAs: function (opts) {
+      return enqueue(function () { return call("saveAs", [opts]); });
+    }
   };
 
   return api;

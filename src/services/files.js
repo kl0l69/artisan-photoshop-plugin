@@ -31,6 +31,27 @@
 
   function dataUrl(mime, bytes) { return "data:" + mime + ";base64," + bytesToBase64(bytes); }
 
+  var cachedFolder = null;
+
+  /* the batch queue needs one folder for the whole run, not a picker per file */
+  async function pickFolder() {
+    if (cachedFolder) return cachedFolder;
+    if (!isUxp()) return null;
+    var uxpfs = require("uxp").storage.localFileSystem;
+    cachedFolder = await uxpfs.getFolder();
+    return cachedFolder;
+  }
+
+  function forgetFolder() { cachedFolder = null; }
+
+  async function saveBinaryTo(folder, name, bytes) {
+    if (!folder) return saveBinary(name, bytes, "image/png");
+    var file = await folder.createFile(name, { overwrite: true });
+    await file.write(bytes.buffer ? bytes.buffer.slice(bytes.byteOffset || 0, (bytes.byteOffset || 0) + bytes.byteLength) : bytes,
+      { format: require("uxp").storage.formats.binary });
+    return { ok: true, path: file.nativePath || file.name, name: name };
+  }
+
   async function saveBinary(name, bytes, mime) {
     if (isUxp()) {
       var uxpfs = require("uxp").storage.localFileSystem;
@@ -93,5 +114,5 @@
   }
 
   return { isUxp: isUxp, isBrowser: isBrowser, bytesToBase64: bytesToBase64, base64ToBytes: base64ToBytes,
-    dataUrl: dataUrl, saveBinary: saveBinary, saveText: saveText, saveJson: saveJson, pickFile: pickFile };
+    dataUrl: dataUrl, saveBinary: saveBinary, saveText: saveText, saveJson: saveJson, pickFile: pickFile, pickFolder: pickFolder, forgetFolder: forgetFolder, saveBinaryTo: saveBinaryTo };
 });

@@ -16,6 +16,7 @@
       D.el("div", {}, [D.el("h1", { class: "page__title", text: "استوديو الشبكات" }),
         D.el("p", { class: "page__sub", text: G.SYSTEMS.length + " نظام شبكة، معاينة من نفس الأرقام التي تُصدَّر" })]),
       D.el("div", { class: "page__actions" }, [
+        C.button({ label: "إدراج الأدلة في المستند", icon: "plus", variant: "primary", onClick: insertGuides }),
         C.button({ label: "تصدير JSON", icon: "download", onClick: exportGrid }),
         C.button({ label: "نسخ الأدلة", icon: "copy", onClick: copyGuides })
       ])
@@ -108,6 +109,24 @@
       });
       if (guides.length > 12) list.appendChild(D.el("li", { text: "و" + (guides.length - 12) + " دليلًا آخر…" }));
       specHost.appendChild(list);
+    }
+
+    /* the guides the panel draws are the guides it now puts in the document */
+    async function insertGuides() {
+      var list = G.guideList(st.result);
+      if (!list.length) { UI.toast("لا توجد أدلة لإدراجها", "warn"); return; }
+      var had = ctx.ps.hasDocument();
+      var ok = 0, fail = 0;
+      for (var i = 0; i < list.length; i++) {
+        var r = await ctx.ps.createGuide({ position: list[i].position, orientation: list[i].orientation });
+        if (r && (r.ok || r.id)) ok++; else fail++;
+      }
+      var doc = ctx.ps.getDocument();
+      UI.toast("أُدرج " + ok + " دليلًا" + (fail ? " وفشل " + fail : ""), fail ? "warn" : "ok", 3200);
+      if (!had) UI.toast("لم يكن هناك مستند مفتوح، فأنشأت واحدًا", "warn", 4200);
+      if (doc && (doc.width < st.width || doc.height < st.height)) {
+        UI.toast("مقاس المستند أصغر من الشبكة، والأدلة خارج الحد لن تُدرج", "warn", 5000);
+      }
     }
 
     async function exportGrid() {

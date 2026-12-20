@@ -6,10 +6,10 @@
 
 ## التنصيب
 
-1. نزّل `ARTISAN-1.1.5.ccx` من صفحة الإصدارات ودبل كليك عليه؛ يتولى Adobe Creative Cloud تثبيته.
+1. نزّل `ARTISAN-1.1.6.ccx` من صفحة الإصدارات ودبل كليك عليه؛ يتولى Adobe Creative Cloud تثبيته.
 2. اقفل فوتوشوب بالكامل ثم افتحه، واختر **ARTISAN** من قائمة **Plugins**.
 
-لو لم يعمل ملف `.ccx`، فيه طريقة تانية بدون Creative Cloud: فك ضغط `artisan-1.1.5.zip`، وأعد تسمية
+لو لم يعمل ملف `.ccx`، فيه طريقة تانية بدون Creative Cloud: فك ضغط `artisan-1.1.6.zip`، وأعد تسمية
 المجلد `artisan` إلى `com.arsinek.artisan`، وحطه في
 `%APPDATA%\Adobe\UXP\Plugins\External\` على ويندوز أو
 `~/Library/Application Support/Adobe/UXP/Plugins/External/` على ماك، وبعدين اقفل فوتوشوب وافتحه.

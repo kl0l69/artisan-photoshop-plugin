@@ -2,7 +2,7 @@
 
 | العنصر | القيمة |
 | --- | --- |
-| تاريخ التشغيل | 2026-12-20T19:46:27.700Z |
+| تاريخ التشغيل | 2026-12-20T21:27:31.406Z |
 | إصدار Node | v22.24.0 |
 | النظام | linux |
 | إجمالي الاختبارات | 90 |
@@ -52,7 +52,7 @@
 | 37 | batch: collision policies | ناجح | 3 policies |
 | 38 | batch: pause and resume | ناجح | paused at 2, finished 6 |
 | 39 | batch: failed job retried then done | ناجح | retry ok after 2 attempts |
-| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 54ms (0.11ms/job) |
+| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 53ms (0.11ms/job) |
 | 41 | export: preset table | ناجح | 13 presets |
 | 42 | export: filename pattern | ناجح | ok |
 | 43 | export: cover resize fills the frame | ناجح | 200x200 cover |
@@ -79,7 +79,7 @@
 | 64 | log: ring and export | ناجح | ok |
 | 65 | registry: matrix covers every module | ناجح | 95 features {"implemented":47,"tested":40,"partial":5,"blocked":3,"planned":0} |
 | 66 | registry: statuses are valid | ناجح | ok |
-| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.5, permissions: localFileSystem |
+| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.6, permissions: localFileSystem,clipboard,launchProcess |
 | 68 | index.html: every referenced script exists on disk | ناجح | 67 scripts, 5 stylesheets |
 | 69 | modules: every module file registers one unique id | ناجح | 25 modules |
 | 70 | offline: no network APIs anywhere in the source | ناجح | no fetch/XHR/WebSocket/remote URL in src, styles or manifest |
@@ -96,12 +96,12 @@
 | 81 | brand marks: plugin logo and snake are self-contained svg | ناجح | logo + anaconda svg |
 | 82 | modules: every registered module has a capability entry and features | ناجح | 8 modules registered, 95 features |
 | 83 | developer avatar: shipped locally as a real jpeg, no network path | ناجح | 400x400 jpeg, local path |
-| 84 | 3d snake: rendered pngs shipped with alpha and used in the ui | ناجح | 1024 + 512 alpha renders, 48px icon |
+| 84 | 3d snake: rendered pngs shipped with alpha and used in the ui | ناجح | 1024 + 512 alpha renders, 24/48px icon pair |
 | 85 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
 | 86 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
 | 87 | contact: developer card carries the owner's real contact links | ناجح | 6 links, opened by the host shell only |
 | 88 | help: suggestion form opens whatsapp, telegram or email with the note prefilled | ناجح | 3 channels, prefilled and encoded |
-| 89 | version: manifest, package, panel and status bar agree | ناجح | v1.1.5 everywhere |
+| 89 | version: manifest, package, panel and status bar agree | ناجح | v1.1.6 everywhere |
 | 90 | registry: tested features are backed by a passing test | ناجح | 40 features marked tested, all covered |
 
 ## ما يغطيه هذا التقرير وما لا يغطيه

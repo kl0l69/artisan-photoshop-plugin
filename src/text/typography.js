@@ -20,18 +20,18 @@
   /* families that are commonly installed with Adobe apps or the OS; the studio
      verifies availability at runtime and marks the rest as not installed */
   var ARABIC_FONTS = [
-    { family: "Adobe Arabic", ar: "أدوبي عربي", style: "naskh" },
-    { family: "Myriad Arabic", ar: "ميرياد عربي", style: "sans" },
-    { family: "Noto Naskh Arabic", ar: "نوتو نسخ", style: "naskh" },
-    { family: "Noto Kufi Arabic", ar: "نوتو كوفي", style: "kufi" },
-    { family: "Cairo", ar: "القاهرة", style: "sans" },
-    { family: "Tajawal", ar: "تجوال", style: "sans" },
-    { family: "Amiri", ar: "أميري", style: "naskh" },
-    { family: "Reem Kufi", ar: "ريم كوفي", style: "kufi" },
-    { family: "Almarai", ar: "المراعي", style: "sans" },
-    { family: "Aref Ruqaa", ar: "عارف رقعة", style: "ruqaa" },
-    { family: "Lateef", ar: "لطيف", style: "naskh" },
-    { family: "Scheherazade New", ar: "شهرزاد", style: "naskh" }
+    { family: "Adobe Arabic", ps: "AdobeArabic-Regular", ar: "أدوبي عربي", style: "naskh" },
+    { family: "Myriad Arabic", ps: "MyriadArabic-Regular", ar: "ميرياد عربي", style: "sans" },
+    { family: "Noto Naskh Arabic", ps: "NotoNaskhArabic-Regular", ar: "نوتو نسخ", style: "naskh" },
+    { family: "Noto Kufi Arabic", ps: "NotoKufiArabic-Regular", ar: "نوتو كوفي", style: "kufi" },
+    { family: "Cairo", ps: "Cairo-Regular", ar: "القاهرة", style: "sans" },
+    { family: "Tajawal", ps: "Tajawal-Regular", ar: "تجوال", style: "sans" },
+    { family: "Amiri", ps: "Amiri-Regular", ar: "أميري", style: "naskh" },
+    { family: "Reem Kufi", ps: "ReemKufi-Regular", ar: "ريم كوفي", style: "kufi" },
+    { family: "Almarai", ps: "Almarai-Regular", ar: "المراعي", style: "sans" },
+    { family: "Aref Ruqaa", ps: "ArefRuqaa-Regular", ar: "عارف رقعة", style: "ruqaa" },
+    { family: "Lateef", ps: "Lateef-Regular", ar: "لطيف", style: "naskh" },
+    { family: "Scheherazade New", ps: "ScheherazadeNew-Regular", ar: "شهرزاد", style: "naskh" }
   ];
 
   var LATIN_FONTS = [
@@ -104,6 +104,15 @@
       direction: o.direction, align: o.align, options: o };
   }
 
+  /* Photoshop needs the PostScript name, not the family name: "Cairo" is
+     rejected where "Cairo-Regular" is accepted */
+  function postscriptName(family) {
+    for (var i = 0; i < ARABIC_FONTS.length; i++) {
+      if (ARABIC_FONTS[i].family === family) return ARABIC_FONTS[i].ps;
+    }
+    return String(family || "").replace(/[\s]+/g, "") + "-Regular";
+  }
+
   function availableFonts(test) {
     return ARABIC_FONTS.map(function (f) {
       return Object.assign({}, f, { installed: test ? !!test(f.family) : null });
@@ -138,5 +147,5 @@
 
   return { SCALES: SCALES, ARABIC_FONTS: ARABIC_FONTS, LATIN_FONTS: LATIN_FONTS, PAIRS: PAIRS,
     EFFECTS: EFFECTS, DEFAULTS: DEFAULTS, typeScale: typeScale, wrap: wrap, layout: layout,
-    availableFonts: availableFonts, effectCss: effectCss, validate: validate };
+    availableFonts: availableFonts, postscriptName: postscriptName, effectCss: effectCss, validate: validate };
 });

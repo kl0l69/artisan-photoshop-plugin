@@ -4,11 +4,15 @@
   var A = window.ARTISAN, D = A.dom, C = A.controls, UI = A.ui;
 
   function mount(root, ctx) {
-    var st = { lang: A.i18n.getLocale(), theme: ctx.theme || "midnight", tab: "general" };
+    var st = { lang: A.i18n.getLocale(), theme: ctx.theme || "midnight", tab: "general", motion: true };
     try {
       var tabParam = new URLSearchParams(window.location.search || "").get("tab");
       if (tabParam) st.tab = tabParam;
     } catch (e) { /* no query string */ }
+    function applyMotion() {
+      document.documentElement.classList.toggle("no-motion", st.motion === false);
+    }
+
     var body = D.el("div", { class: "settings__body" });
     var wrap = D.el("div", { class: "page page--settings" });
 
@@ -75,7 +79,12 @@
         body.appendChild(UI.section("اللغة والواجهة", [
           C.select({ label: "اللغة", value: st.lang, options: [{ value: "ar", label: "العربية" }, { value: "en", label: "English" }],
             onChange: function (v) { st.lang = v; A.i18n.setLocale(v); document.documentElement.dir = A.i18n.dir(); document.documentElement.lang = v; UI.toast("تم تغيير اللغة", "ok"); } }),
-          C.toggle({ label: "حركات الواجهة", checked: true, onChange: function () {} })
+          C.toggle({ label: "حركات الواجهة", checked: st.motion !== false, onChange: function (v) {
+            st.motion = v;
+            applyMotion();
+            A.storage.set("motion", v);
+            UI.toast(v ? "حركات الواجهة مفعّلة" : "حركات الواجهة متوقفة", "ok", 1800);
+          } })
         ]));
         body.appendChild(UI.section("البيانات", [
           D.el("p", { class: "insp__text", text: "كل ما تحفظه الإضافة يبقى على جهازك: الأصول، الإعدادات، سير العمل، وسجلات الفحص." }),

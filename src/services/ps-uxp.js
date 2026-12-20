@@ -120,33 +120,42 @@
     opts = opts || {};
     return modal("ARTISAN: طبقة نص", async function () {
       var d = doc();
-      var res = await action.batchPlay([{
-        _obj: "make",
-        _target: [{ _ref: "textLayer" }],
-        using: {
-          _obj: "textLayer",
-          name: opts.name || (opts.text || "").slice(0, 24),
-          textKey: opts.text || "",
-          textStyleRange: [{
-            _obj: "textStyleRange", from: 0, to: (opts.text || "").length,
-            textStyle: {
-              _obj: "textStyle",
-              fontPostScriptName: opts.font || "Cairo-Regular",
-              size: { _unit: "pointsUnit", _value: opts.size || 48 },
-              color: { _obj: "RGBColor", red: opts.rgb ? opts.rgb.r : 255, grain: opts.rgb ? opts.rgb.g : 255, blue: opts.rgb ? opts.rgb.b : 255 },
-              direction: opts.direction === "ltr" ? "leftToRight" : "rightToLeft"
-            }
-          }],
-          paragraphStyleRange: [{
-            _obj: "paragraphStyleRange", from: 0, to: (opts.text || "").length,
-            paragraphStyle: {
-              _obj: "paragraphStyle",
-              align: opts.align === "center" ? "center" : (opts.align === "left" ? "left" : "right"),
-              direction: opts.direction === "ltr" ? "leftToRight" : "rightToLeft"
-            }
-          }]
-        }
-      }], { synchronousExecution: false, modalBehavior: "execute" });
+      function descriptor(withFont) {
+        var style = {
+          _obj: "textStyle",
+          size: { _unit: "pointsUnit", _value: opts.size || 48 },
+          color: { _obj: "RGBColor", red: opts.rgb ? opts.rgb.r : 255, grain: opts.rgb ? opts.rgb.g : 255, blue: opts.rgb ? opts.rgb.b : 255 },
+          direction: opts.direction === "ltr" ? "leftToRight" : "rightToLeft"
+        };
+        /* fontPostScriptName must be a real PostScript name; a family name makes
+           Photoshop reject the whole descriptor, so it is dropped on retry */
+        if (withFont) style.fontPostScriptName = opts.font || "Cairo-Regular";
+        return {
+          _obj: "make",
+          _target: [{ _ref: "textLayer" }],
+          using: {
+            _obj: "textLayer",
+            name: opts.name || (opts.text || "").slice(0, 24),
+            textKey: opts.text || "",
+            textStyleRange: [{ _obj: "textStyleRange", from: 0, to: (opts.text || "").length, textStyle: style }],
+            paragraphStyleRange: [{
+              _obj: "paragraphStyleRange", from: 0, to: (opts.text || "").length,
+              paragraphStyle: {
+                _obj: "paragraphStyle",
+                align: opts.align === "center" ? "center" : (opts.align === "left" ? "left" : "right"),
+                direction: opts.direction === "ltr" ? "leftToRight" : "rightToLeft"
+              }
+            }]
+          }
+        };
+      }
+      var res;
+      try {
+        res = await action.batchPlay([descriptor(true)], { synchronousExecution: false, modalBehavior: "execute" });
+      } catch (e) {
+        log.warn("uxp", "الخط " + (opts.font || "?") + " لم يُقبل، إنشاء النص بالخط الافتراضي", String(e));
+        res = await action.batchPlay([descriptor(false)], { synchronousExecution: false, modalBehavior: "execute" });
+      }
       var id = res && res[0] && res[0].layerID ? res[0].layerID : d.activeLayers[0].id;
       return { id: id, kind: "text" };
     });

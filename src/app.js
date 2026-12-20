@@ -5,7 +5,7 @@
   var A = window.ARTISAN;
   var D = A.dom, C = A.controls, UI = A.ui, I = A.icons;
 
-  A.VERSION = "1.1.5";
+  A.VERSION = "1.1.6";
   var modules = [];
   var byId = {};
   var current = null;
@@ -352,6 +352,14 @@
 
   async function boot() {
     A.photoshop.init();
+    /* a failed document operation is reported, not swallowed */
+    A.photoshop.onError = function (msg) { UI.toast("فوتوشوب: " + msg, "warn", 5000); };
+    if (A.photoshop.isDegraded && A.photoshop.isDegraded()) {
+      if (window.ARTISAN_BOOT_ERROR) {
+        window.ARTISAN_BOOT_ERROR("Photoshop API is present but ps-uxp.js did not load. " +
+          "ARTISAN is running the local simulator: the panel works, the document will not change.");
+      }
+    }
     var saved = await A.storage.get("settings", { theme: "midnight", accent: "blue", lang: "ar" });
     state.theme = saved.theme === "dark" ? "midnight" : (saved.theme || "midnight");
     state.accent = saved.accent || "blue";
