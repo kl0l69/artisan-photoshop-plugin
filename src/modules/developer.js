@@ -8,10 +8,8 @@
     nameAr: "محمد حسين حسن عبد المجيد",
     role: "Software Developer & Graphic Designer",
     roleAr: "مطور برمجيات ومصمم جرافيك",
-    whatsapp: "01023089272",
     github: "github.com/kll0l69",
     githubUrl: "https://github.com/kll0l69",
-    email: "ayrn194@gmail.com",
     facebook: "nq703",
     facebookUrl: "https://www.facebook.com/nq703"
   };
@@ -32,9 +30,7 @@
     ]));
 
     var rows = [
-      { label: "واتساب", value: DEV.whatsapp, icon: "phone", copy: DEV.whatsapp },
       { label: "GitHub", value: DEV.github, icon: "code", url: DEV.githubUrl },
-      { label: "البريد", value: DEV.email, icon: "mail", copy: DEV.email },
       { label: "فيسبوك", value: DEV.facebook, icon: "users", url: DEV.facebookUrl }
     ];
     var list = D.el("div", { class: "dev__rows" });

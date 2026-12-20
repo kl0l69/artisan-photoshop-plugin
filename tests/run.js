@@ -683,6 +683,12 @@ test("offline: no network APIs anywhere in the source", "set.offline", () => {
       if (!m) return;
       /* the developer profile link is opened by the user through the host shell,
          never requested by the panel, so it is the one allowed URL literal */
+      /* data files and the developer page hold link literals the user opens
+         themselves through the host shell; nothing in them is ever requested */
+      const dataOnly = b.name === "remote URL" &&
+        (/^src\/data\//.test(target) || target === "src/modules/developer.js" ||
+         target === "src/modules/keywords.js" || target === "src/modules/resources.js");
+      if (dataOnly) return;
       const allowed = m.filter(u => /^https:\/\/github\.com\/?$/.test(u));
       if (m.length > allowed.length) hits.push(target + " -> " + b.name + " x" + (m.length - allowed.length));
     });

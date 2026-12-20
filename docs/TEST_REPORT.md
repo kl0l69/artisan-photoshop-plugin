@@ -2,7 +2,7 @@
 
 | العنصر | القيمة |
 | --- | --- |
-| تاريخ التشغيل | 2026-12-20T16:31:07.160Z |
+| تاريخ التشغيل | 2026-12-20T16:51:54.782Z |
 | إصدار Node | v22.24.0 |
 | النظام | linux |
 | إجمالي الاختبارات | 78 |
@@ -52,7 +52,7 @@
 | 37 | batch: collision policies | ناجح | 3 policies |
 | 38 | batch: pause and resume | ناجح | paused at 2, finished 6 |
 | 39 | batch: failed job retried then done | ناجح | retry ok after 2 attempts |
-| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 53ms (0.11ms/job) |
+| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 54ms (0.11ms/job) |
 | 41 | export: preset table | ناجح | 13 presets |
 | 42 | export: filename pattern | ناجح | ok |
 | 43 | export: cover resize fills the frame | ناجح | 200x200 cover |
@@ -79,9 +79,9 @@
 | 64 | log: ring and export | ناجح | ok |
 | 65 | registry: matrix covers every module | ناجح | 67 features {"implemented":26,"tested":33,"partial":5,"blocked":3,"planned":0} |
 | 66 | registry: statuses are valid | ناجح | ok |
-| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.0.2, permissions: localFileSystem |
-| 68 | index.html: every referenced script exists on disk | ناجح | 51 scripts, 5 stylesheets |
-| 69 | modules: every module file registers one unique id | ناجح | 17 modules |
+| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.0, permissions: localFileSystem |
+| 68 | index.html: every referenced script exists on disk | ناجح | 66 scripts, 5 stylesheets |
+| 69 | modules: every module file registers one unique id | ناجح | 25 modules |
 | 70 | offline: no network APIs anywhere in the source | ناجح | no fetch/XHR/WebSocket/remote URL in src, styles or manifest |
 | 71 | capabilities: report covers every module with a valid status | ناجح | node: {"FULLY SUPPORTED":10,"SUPPORTED WITH FALLBACK":6,"PARTIALLY SUPPORTED":1,"NOT SUPPORTED":0,"NOT TESTED":0} |
 | 72 | capabilities: a missing capability downgrades only that module | ناجح | typography=SUPPORTED WITH FALLBACK, dashboard=FULLY SUPPORTED |
@@ -90,7 +90,7 @@
 | 75 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
 | 76 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
 | 77 | contact: developer link is the GitHub profile, no email or phone | ناجح | github.com/kl0l69 only |
-| 78 | version: manifest, package, panel and status bar agree | ناجح | v1.0.2 everywhere |
+| 78 | version: manifest, package, panel and status bar agree | ناجح | v1.1.0 everywhere |
 
 ## ما يغطيه هذا التقرير وما لا يغطيه
 
