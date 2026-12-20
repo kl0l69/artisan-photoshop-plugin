@@ -1,0 +1,240 @@
+{
+  "format": "artisan-presets",
+  "kind": "looks",
+  "version": 1,
+  "items": [
+    {
+      "id": "natural",
+      "ar": "طبيعي",
+      "en": "Natural",
+      "controls": {}
+    },
+    {
+      "id": "clean",
+      "ar": "نظيف",
+      "en": "Clean",
+      "controls": {
+        "contrast": 8,
+        "whites": 10,
+        "vibrance": 6
+      }
+    },
+    {
+      "id": "raw",
+      "ar": "خام وواضح",
+      "en": "Raw & Clear",
+      "controls": {
+        "contrast": 14,
+        "blacks": -10,
+        "saturation": -6
+      }
+    },
+    {
+      "id": "soft",
+      "ar": "ناعم وهادئ",
+      "en": "Soft & Calm",
+      "controls": {
+        "contrast": -12,
+        "shadows": 14,
+        "fade": 10,
+        "saturation": -8
+      }
+    },
+    {
+      "id": "warm",
+      "ar": "دافئ",
+      "en": "Warm",
+      "controls": {
+        "temperature": 22,
+        "exposure": 4
+      }
+    },
+    {
+      "id": "cool",
+      "ar": "بارد",
+      "en": "Coolness",
+      "controls": {
+        "temperature": -22,
+        "tint": -4
+      }
+    },
+    {
+      "id": "cinematic",
+      "ar": "سينمائي",
+      "en": "Cinematic",
+      "controls": {
+        "contrast": 20,
+        "shadows": 16,
+        "temperature": -10,
+        "tint": 6,
+        "saturation": -10
+      }
+    },
+    {
+      "id": "moody",
+      "ar": "غامق مزاجي",
+      "en": "Moody",
+      "controls": {
+        "exposure": -8,
+        "contrast": 24,
+        "shadows": -10,
+        "saturation": -18,
+        "blacks": -14
+      }
+    },
+    {
+      "id": "vintage",
+      "ar": "فينتاج",
+      "en": "Vintage",
+      "controls": {
+        "fade": 26,
+        "temperature": 14,
+        "saturation": -18,
+        "contrast": -6
+      }
+    },
+    {
+      "id": "filmic",
+      "ar": "فيلمي",
+      "en": "Filmic",
+      "controls": {
+        "fade": 16,
+        "contrast": 12,
+        "highlights": 12,
+        "temperature": 6
+      }
+    },
+    {
+      "id": "editorial",
+      "ar": "تحريري",
+      "en": "Editorial",
+      "controls": {
+        "contrast": 16,
+        "vibrance": -8,
+        "blacks": -8
+      }
+    },
+    {
+      "id": "muted",
+      "ar": "باهت",
+      "en": "Muted",
+      "controls": {
+        "saturation": -28,
+        "contrast": -4,
+        "shadows": 8
+      }
+    },
+    {
+      "id": "pastel",
+      "ar": "باستيل",
+      "en": "Pastel",
+      "controls": {
+        "saturation": -12,
+        "shadows": 22,
+        "fade": 18,
+        "temperature": 8
+      }
+    },
+    {
+      "id": "vibrant",
+      "ar": "حيوي",
+      "en": "Vibrant",
+      "controls": {
+        "vibrance": 34,
+        "contrast": 10
+      }
+    },
+    {
+      "id": "minimal",
+      "ar": "بسيط",
+      "en": "Minimal",
+      "controls": {
+        "contrast": 6,
+        "saturation": -6,
+        "whites": 8
+      }
+    },
+    {
+      "id": "dramatic",
+      "ar": "دراماتيكي",
+      "en": "Dramatic",
+      "controls": {
+        "contrast": 34,
+        "blacks": -18,
+        "highlights": -8
+      }
+    },
+    {
+      "id": "dreamy",
+      "ar": "حالم",
+      "en": "Dreamy",
+      "controls": {
+        "shadows": 26,
+        "fade": 24,
+        "saturation": -6,
+        "gamma": 1.08
+      }
+    },
+    {
+      "id": "golden",
+      "ar": "الساعة الذهبية",
+      "en": "Golden Hour",
+      "controls": {
+        "temperature": 30,
+        "highlights": 12,
+        "vibrance": 12
+      }
+    },
+    {
+      "id": "coldblue",
+      "ar": "أزرق بارد",
+      "en": "Cold Blue",
+      "controls": {
+        "temperature": -28,
+        "tint": -8,
+        "contrast": 12
+      }
+    },
+    {
+      "id": "earthy",
+      "ar": "ترابي",
+      "en": "Earthy",
+      "controls": {
+        "temperature": 16,
+        "tint": 8,
+        "saturation": -14
+      }
+    },
+    {
+      "id": "luxury",
+      "ar": "فخم",
+      "en": "Luxury",
+      "controls": {
+        "contrast": 18,
+        "blacks": -12,
+        "temperature": 8,
+        "vibrance": -6
+      }
+    },
+    {
+      "id": "mono",
+      "ar": "أبيض وأسود",
+      "en": "Monochrome",
+      "controls": {
+        "saturation": -100,
+        "contrast": 12,
+        "blacks": -6
+      }
+    },
+    {
+      "id": "matte",
+      "ar": "مطفي",
+      "en": "Matte",
+      "controls": {
+        "fade": 30,
+        "contrast": 10,
+        "saturation": -10
+      }
+    }
+  ]
+}

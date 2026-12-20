@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 5,
+  "id": "com.arsinek.artisan",
+  "name": "ARTISAN",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "24.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "artisanPanel",
+      "label": { "default": "ARTISAN" },
+      "minimumSize": { "width": 280, "height": 420 },
+      "maximumSize": { "width": 2400, "height": 2400 },
+      "preferredDockedSize": { "width": 380, "height": 760 },
+      "preferredFloatingSize": { "width": 460, "height": 860 },
+      "icons": [
+        { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["darkest", "dark", "medium"] },
+        { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"] }
+      ]
+    }
+  ],
+  "icons": [
+    { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["dark", "darkest"], "species": ["generic"] },
+    { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"], "species": ["generic"] }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "request"
+  }
+}

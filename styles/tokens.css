@@ -1,0 +1,106 @@
+/* ARTISAN — design tokens. Single source of truth for colour, space, type, depth. */
+:root {
+  /* surfaces */
+  --bg-0: #0d0f12;
+  --bg-1: #12151a;
+  --bg-2: #171b21;
+  --bg-3: #1d222a;
+  --bg-4: #232932;
+  --bg-hover: #262d37;
+  --bg-active: #2c3440;
+
+  /* lines */
+  --line: #262c35;
+  --line-soft: #1e242c;
+  --line-strong: #333c48;
+
+  /* text */
+  --tx-0: #e9edf4;
+  --tx-1: #aab4c3;
+  --tx-2: #78838f;
+  --tx-3: #55606c;
+
+  /* accent + states */
+  --ac-1: #5b8cff;
+  --ac-2: #7ba3ff;
+  --ac-bg: rgba(91, 140, 255, 0.14);
+  --ac-bg-strong: rgba(91, 140, 255, 0.22);
+  --ok: #3fb950;
+  --ok-bg: rgba(63, 185, 80, 0.13);
+  --warn: #d29922;
+  --warn-bg: rgba(210, 153, 34, 0.13);
+  --err: #f85149;
+  --err-bg: rgba(248, 81, 73, 0.13);
+  --info: #58a6ff;
+
+  /* space scale (4px base) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  /* radii */
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 11px;
+  --r-xl: 16px;
+  --r-pill: 999px;
+
+  /* type */
+  --f-ui: "Segoe UI", "SF Pro Text", "Noto Sans Arabic", "Cairo", "Tahoma", "Arial", sans-serif;
+  --f-mono: "JetBrains Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --lh: 1.55;
+
+  /* depth */
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sh-2: 0 4px 14px rgba(0, 0, 0, 0.42);
+  --sh-3: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --ring: 0 0 0 2px rgba(91, 140, 255, 0.45);
+
+  /* geometry */
+  --hdr-h: 44px;
+  --status-h: 28px;
+  --side-w: 176px;
+  --side-w-collapsed: 56px;
+  --insp-w: 268px;
+  --ctrl-h: 28px;
+  --t-fast: 120ms ease;
+  --t-med: 200ms ease;
+}
+
+:root[data-theme="light"] {
+  --bg-0: #f4f5f7;
+  --bg-1: #ffffff;
+  --bg-2: #f7f8fa;
+  --bg-3: #eef0f4;
+  --bg-4: #e6e9ef;
+  --bg-hover: #eceff4;
+  --bg-active: #e2e7ef;
+  --line: #dde1e8;
+  --line-soft: #e8ebf0;
+  --line-strong: #c9cfd9;
+  --tx-0: #14181f;
+  --tx-1: #47505e;
+  --tx-2: #6b7684;
+  --tx-3: #8b95a3;
+  --ac-1: #2f6bff;
+  --ac-2: #1f57e0;
+  --ac-bg: rgba(47, 107, 255, 0.1);
+  --ac-bg-strong: rgba(47, 107, 255, 0.16);
+  --ok: #1a7f37;
+  --warn: #9a6700;
+  --err: #cf222e;
+  --sh-1: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --sh-2: 0 4px 14px rgba(16, 24, 40, 0.1);
+  --sh-3: 0 12px 40px rgba(16, 24, 40, 0.16);
+}

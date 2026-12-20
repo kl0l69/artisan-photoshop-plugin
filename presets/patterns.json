@@ -1,0 +1,97 @@
+{
+  "format": "artisan-presets",
+  "kind": "patterns",
+  "version": 1,
+  "items": [
+    {
+      "id": "checkerboard",
+      "ar": "رقعة شطرنج",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "dots",
+      "ar": "نقاط",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "waves",
+      "ar": "أمواج",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "grid",
+      "ar": "شبكة",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "lines",
+      "ar": "خطوط",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "halftone",
+      "ar": "هافتون",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "geometric",
+      "ar": "هندسي",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "organic",
+      "ar": "عضوي",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    },
+    {
+      "id": "texture",
+      "ar": "ملمس شبكي",
+      "defaults": {
+        "size": 1024,
+        "scale": 32,
+        "thickness": 2,
+        "angle": 0
+      }
+    }
+  ]
+}

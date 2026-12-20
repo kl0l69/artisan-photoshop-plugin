@@ -1,0 +1,187 @@
+{
+  "format": "artisan-presets",
+  "kind": "textures",
+  "version": 1,
+  "items": [
+    {
+      "id": "grain",
+      "ar": "حبيبات فيلم",
+      "group": "noise",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "noise",
+      "ar": "ضجيج",
+      "group": "noise",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "dust",
+      "ar": "غبار",
+      "group": "noise",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "scratches",
+      "ar": "خدوش",
+      "group": "noise",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "paper",
+      "ar": "ورق",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "concrete",
+      "ar": "خرسانة",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "fabric",
+      "ar": "قماش",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "metal",
+      "ar": "معدن",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "rust",
+      "ar": "صدأ",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "wood",
+      "ar": "خشب",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "marble",
+      "ar": "رخام",
+      "group": "material",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "halftone",
+      "ar": "هافتون",
+      "group": "graphic",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "clouds",
+      "ar": "سحاب",
+      "group": "atmosphere",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "smoke",
+      "ar": "دخان",
+      "group": "atmosphere",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "lightleak",
+      "ar": "تسريب ضوء",
+      "group": "light",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "lightrays",
+      "ar": "أشعة ضوء",
+      "group": "light",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "scanlines",
+      "ar": "خطوط مسح",
+      "group": "graphic",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    },
+    {
+      "id": "vignette",
+      "ar": "تظليل حواف",
+      "group": "light",
+      "defaults": {
+        "intensity": 55,
+        "scale": 1,
+        "seed": 12
+      }
+    }
+  ]
+}

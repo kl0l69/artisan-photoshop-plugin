@@ -1,0 +1,97 @@
+{
+  "format": "artisan-presets",
+  "kind": "workflows",
+  "version": 1,
+  "items": [
+    {
+      "id": "social-post",
+      "ar": "منشور سوشيال كامل",
+      "steps": [
+        {
+          "module": "composition",
+          "action": "guides",
+          "args": {
+            "type": "thirds"
+          }
+        },
+        {
+          "module": "color",
+          "action": "look",
+          "args": {
+            "look": "cinema"
+          }
+        },
+        {
+          "module": "textures",
+          "action": "apply",
+          "args": {
+            "type": "grain",
+            "intensity": 30
+          }
+        },
+        {
+          "module": "export",
+          "action": "run",
+          "args": {
+            "preset": "ig-post"
+          }
+        }
+      ]
+    },
+    {
+      "id": "print-ready",
+      "ar": "تجهيز طباعة",
+      "steps": [
+        {
+          "module": "composition",
+          "action": "guides",
+          "args": {
+            "type": "safe"
+          }
+        },
+        {
+          "module": "qc",
+          "action": "run",
+          "args": {}
+        },
+        {
+          "module": "export",
+          "action": "run",
+          "args": {
+            "preset": "print-a4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arabic-card",
+      "ar": "بطاقة عربية",
+      "steps": [
+        {
+          "module": "typography",
+          "action": "justify",
+          "args": {
+            "kashida": true
+          }
+        },
+        {
+          "module": "shadows",
+          "action": "apply",
+          "args": {
+            "kind": "drop",
+            "distance": 12,
+            "blur": 18,
+            "opacity": 38
+          }
+        },
+        {
+          "module": "export",
+          "action": "run",
+          "args": {
+            "preset": "card"
+          }
+        }
+      ]
+    }
+  ]
+}

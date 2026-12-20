@@ -1,0 +1,124 @@
+{
+  "format": "artisan-presets",
+  "kind": "export",
+  "version": 1,
+  "items": [
+    {
+      "id": "ig-post",
+      "ar": "إنستجرام منشور",
+      "platform": "Instagram",
+      "width": 1080,
+      "height": 1080,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "ig-story",
+      "ar": "إنستجرام ستوري",
+      "platform": "Instagram",
+      "width": 1080,
+      "height": 1920,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "x-post",
+      "ar": "منشور X",
+      "platform": "X",
+      "width": 1600,
+      "height": 900,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "li-post",
+      "ar": "لينكدإن منشور",
+      "platform": "LinkedIn",
+      "width": 1200,
+      "height": 627,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "yt-thumb",
+      "ar": "يوتيوب مصغّرة",
+      "platform": "YouTube",
+      "width": 1280,
+      "height": 720,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "fb-cover",
+      "ar": "فيسبوك غلاف",
+      "platform": "Facebook",
+      "width": 1640,
+      "height": 624,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "web-720",
+      "ar": "ويب 720p",
+      "platform": "Web",
+      "width": 1280,
+      "height": 720,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "web-1080",
+      "ar": "ويب 1080p",
+      "platform": "Web",
+      "width": 1920,
+      "height": 1080,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "web-4k",
+      "ar": "ويب 4K",
+      "platform": "Web",
+      "width": 3840,
+      "height": 2160,
+      "dpi": 72,
+      "format": "png"
+    },
+    {
+      "id": "print-a4",
+      "ar": "طباعة A4",
+      "platform": "Print",
+      "width": 2480,
+      "height": 3508,
+      "dpi": 300,
+      "format": "png"
+    },
+    {
+      "id": "print-a3",
+      "ar": "طباعة A3",
+      "platform": "Print",
+      "width": 3508,
+      "height": 4961,
+      "dpi": 300,
+      "format": "png"
+    },
+    {
+      "id": "card",
+      "ar": "بطاقة عمل",
+      "platform": "Print",
+      "width": 1050,
+      "height": 600,
+      "dpi": 300,
+      "format": "png"
+    },
+    {
+      "id": "thumb-400",
+      "ar": "مصغّرة 400",
+      "platform": "Web",
+      "width": 400,
+      "height": 400,
+      "dpi": 72,
+      "format": "png"
+    }
+  ]
+}
