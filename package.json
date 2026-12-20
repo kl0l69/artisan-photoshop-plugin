@@ -1,6 +1,6 @@
 {
   "name": "artisan-photoshop-plugin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "ARTISAN — offline-first Photoshop UXP creative suite (design tools, Arabic typography, batch, export)",
   "author": "arsinek",
@@ -10,7 +10,8 @@
     "sync-status": "node scripts/sync-status.js",
     "docs": "node scripts/gen-docs.js",
     "build": "node scripts/build.js",
-    "verify": "node tests/run.js && node scripts/sync-status.js && node scripts/gen-docs.js && node scripts/build.js"
+    "verify": "node tests/run.js && node scripts/sync-status.js && node scripts/gen-docs.js && node scripts/build.js",
+    "smoke": "node scripts/smoke.js"
   },
   "artisan": {
     "photoshopMin": "24.0.0",

@@ -95,7 +95,42 @@
     { id: "lim.abr", module: "limits", ar: "إنشاء ملفات .ABR", status: "blocked", test: "واجهة UXP لا توفّر كتابة فرش أصلية؛ تُصدَّر الفرشاة كصورة." },
     { id: "lim.face", module: "limits", ar: "كشف الوجه بالذكاء الاصطناعي", status: "blocked", test: "يحتاج نموذجًا خارجيًا/شبكة، وهو ممنوع بقاعدة العمل بلا إنترنت." },
     { id: "lim.cloud", module: "limits", ar: "مكتبة أصول سحابية", status: "blocked", test: "ممنوع صراحة: لا اتصال شبكي. المكتبة محلية بالكامل." },
-    { id: "lim.psd", module: "limits", ar: "فكّ ملفات PSD مستوردة", status: "partial", test: "يُستورد PSD كأصل مرجعي مع معاينة؛ تفكيك الطبقات يحتاج فتحه في فوتوشوب." }
+    { id: "lim.psd", module: "limits", ar: "فكّ ملفات PSD مستوردة", status: "partial", test: "يُستورد PSD كأصل مرجعي مع معاينة؛ تفكيك الطبقات يحتاج فتحه في فوتوشوب." },
+    /* resources desk */
+    { id: "res.directory", module: "resources", ar: "دليل موارد مختار (30 موقعًا)", status: "implemented", test: "افتح مكتب الموارد: تظهر 30 بطاقة موزعة على موك أب وإلهام ولون وشبكات." },
+    { id: "res.mine", module: "resources", ar: "إضافة روابط المستخدم وتعديلها", status: "implemented", test: "أضف رابطًا بفئة ووصف ثم احفظ: يظهر تحت «مواردي» ويُحفظ محليًا." },
+    { id: "res.notes", module: "resources", ar: "الملاحظات والمفضلة والوسوم", status: "implemented", test: "أضف ملاحظة ونجمة لبطاقة ثم أعد فتح الوحدة: تبقى محفوظة." },
+    { id: "res.export", module: "resources", ar: "تصدير واستيراد الموارد", status: "implemented", test: "صدّر ملف JSON ثم استورده: تُضاف الموارد الجديدة دون تكرار." },
+    { id: "res.offline", module: "resources", ar: "لا تنزيل ولا اتصال تلقائي", status: "implemented", test: "الوحدة لا تفتح أي رابط إلا بضغط المستخدم، ولا تجلب بيانات شبكية." },
+    /* keyword library */
+    { id: "kw.library", module: "keywords", ar: "300 عبارة بحث في 15 مجالًا", status: "tested", test: "اختر أي مجال: يظهر عدد عباراته الصحيح (20 لكل مجال)." },
+    { id: "kw.copy", module: "keywords", ar: "نسخ العبارة بضغطة", status: "implemented", test: "اضغط «نسخ»: تُنسخ العبارة وتظهر علامة النسخ على السطر." },
+    { id: "kw.open", module: "keywords", ar: "فتح البحث في منصة أصول", status: "implemented", test: "اختر Behance واضغط «بحث»: يفتح المتصفح بنتيجة العبارة." },
+    { id: "kw.custom", module: "keywords", ar: "عبارات خاصة ومفضلة", status: "implemented", test: "أضف عبارة خاصة ثم أعد الفتح: تبقى محفوظة مع المفضلة." },
+    /* harmony */
+    { id: "harm.palette", module: "harmony", ar: "توليد لوحة بسبعة أنماط تناغم", status: "tested", test: "بدّل النمط بين متكامل ومتشابه وثلاثي: تتغير درجات اللون فعليًا." },
+    { id: "harm.mood", module: "harmony", ar: "سبع حالات مزاجية", status: "implemented", test: "بدّل المزاج بين فاخر وحيوي: يتغير التشبع والسطوع في اللوحة." },
+    { id: "harm.locks", module: "harmony", ar: "قفل الألوان أثناء التوليد", status: "implemented", test: "اقفل لونًا ثم أعد التوليد: يبقى اللون المقفل ثابتًا." },
+    { id: "harm.contrast", module: "harmony", ar: "تباين محسوب مع تصنيف AA/AAA", status: "implemented", test: "تظهر نسبة رقمية لكل زوج مع تصنيفه، محسوبة بقانون WCAG." },
+    { id: "harm.scales", module: "harmony", ar: "تدرجات tint/shade/tone", status: "implemented", test: "كل صف يعرض تسع درجات مشتقة من اللون الأساسي، والنقر ينسخ الكود." },
+    /* grid */
+    { id: "grid.systems", module: "grid", ar: "14 نظام شبكة", status: "tested", test: "بدّل النظام بين الأثلاث والحلزون والأعمدة والأيزومترية: تتغير الخطوط." },
+    { id: "grid.preview", module: "grid", ar: "معاينة من نفس أرقام التصدير", status: "implemented", test: "المعاينة ترسم نفس المصفوفة التي يصدّرها الملف؛ عدد الخطوط في الجدول يطابقها." },
+    { id: "grid.guides", module: "grid", ar: "تصدير الأدلة والمواصفات", status: "implemented", test: "«نسخ الأدلة» ينسخ قائمة المواضع، و«تصدير JSON» يحفظ المواصفات." },
+    /* themes */
+    { id: "themes.presets", module: "themes", ar: "12 اتجاهًا تصميميًا", status: "implemented", test: "تظهر 12 بطاقة، ولكل واحدة وصف ومواصفات واستخدامات." },
+    { id: "themes.apply", module: "themes", ar: "تطبيق الاتجاه على الواجهة", status: "implemented", test: "اضغط «تطبيق»: يتغير ثيم الواجهة ولون التمييز فورًا." },
+    { id: "themes.derive", module: "themes", ar: "اشتقاق اتجاه من لون", status: "implemented", test: "أدخل لونًا واختر مزاجًا: يُشتق اتجاه جديد بثيم يتبع سطوع اللون." },
+    /* bulk */
+    { id: "bulk.csv", module: "bulk", ar: "استيراد CSV وقراءة رؤوس الأعمدة", status: "tested", test: "استورد ملف CSV: يظهر عدد الصفوف والأعمدة، وتُقرأ القيم بين علامات التنصيص." },
+    { id: "bulk.validate", module: "bulk", ar: "التحقق من الحقول والمكرر", status: "implemented", test: "اترك name فارغًا أو كرّر id: يظهر سبب الرفض لكل سجل." },
+    { id: "bulk.names", module: "bulk", ar: "تسمية ملفات من قالب", status: "implemented", test: "غيّر النمط إلى {name}-{id}: تتغير أسماء الملفات في المعاينة." },
+    { id: "bulk.run", module: "bulk", ar: "تنفيذ الدفعة وتقرير مكتوب", status: "implemented", test: "شغّل الدفعة: تُحفظ صور PNG لكل سجل مع تقرير نصي بالنجاح والفشل." },
+    /* developer + help */
+    { id: "dev.profile", module: "developer", ar: "بيانات المطوّر وروابطه", status: "implemented", test: "تظهر الصفحة الاسم والدور وGitHub، وفتح الرابط يعمل عبر المتصفح." },
+    { id: "dev.logo", module: "developer", ar: "شعار الأفعى للمطوّر", status: "implemented", test: "يظهر شعار الأفعى المتجه في بطاقة المطوّر بحدّة على أي مقاس." },
+    { id: "help.faq", module: "help", ar: "أسئلة شائعة تصف السلوك الفعلي", status: "implemented", test: "افتح أي سؤال: ينكشف جوابه، والجواب يطابق سلوك الإضافة." },
+    { id: "help.feedback", module: "help", ar: "نموذج ملاحظة ينسخ نفسه", status: "implemented", test: "اكتب ملاحظة واضغط «جهّز الملاحظة»: يظهر نص جاهز ويُنسخ." }
   ];
 
   function all() { return F.slice(); }

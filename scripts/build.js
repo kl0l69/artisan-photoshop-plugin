@@ -15,7 +15,7 @@ const zipName = "artisan-" + version + ".zip";
 const zipPath = path.join(distDir, zipName);
 
 const INCLUDE = ["manifest.json", "index.html", "package.json", "README.md", "LICENSE",
-  "CHANGELOG.md", "DEVELOPMENT_STATUS.md", "src", "styles", "icons", "presets", "docs"];
+  "CHANGELOG.md", "DEVELOPMENT_STATUS.md", "src", "styles", "icons", "assets", "presets", "docs"];
 const SKIP = /(^|\/)(node_modules|dist|\.git|\.DS_Store)/;
 
 function copy(src, dest) {

@@ -151,7 +151,15 @@
     assistant: { ar: "المساعد", required: [], optional: ["PIXELS_WRITE"] },
     workflow: { ar: "سير العمل", required: [], optional: ["PIXELS_WRITE"] },
     qc: { ar: "فحص الجودة", required: [], optional: ["PIXELS_READ"] },
-    settings: { ar: "الإعدادات", required: [], optional: ["LOCAL_STORAGE", "FILE_SYSTEM"] }
+    settings: { ar: "الإعدادات", required: [], optional: ["LOCAL_STORAGE", "FILE_SYSTEM"] },
+    resources: { ar: "مكتب الموارد", required: [], optional: ["LOCAL_STORAGE", "FILE_SYSTEM"] },
+    keywords: { ar: "كلمات البحث", required: [], optional: ["LOCAL_STORAGE", "FILE_SYSTEM"] },
+    harmony: { ar: "تناغم الألوان", required: [], optional: ["LOCAL_STORAGE", "CANVAS"] },
+    grid: { ar: "استوديو الشبكات", required: [], optional: ["GUIDES", "LOCAL_STORAGE"] },
+    themes: { ar: "الاتجاهات", required: [], optional: ["LOCAL_STORAGE"] },
+    bulk: { ar: "التشغيل الدفعي", required: [], optional: ["CANVAS", "FILE_SYSTEM", "LOCAL_STORAGE"] },
+    developer: { ar: "عن المطوّر", required: [], optional: [] },
+    help: { ar: "المساعدة", required: [], optional: ["LOCAL_STORAGE"] }
   };
 
   function evaluate(moduleId, env) {

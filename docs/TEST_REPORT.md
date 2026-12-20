@@ -2,11 +2,11 @@
 
 | العنصر | القيمة |
 | --- | --- |
-| تاريخ التشغيل | 2026-12-20T16:51:54.782Z |
+| تاريخ التشغيل | 2026-12-20T16:56:43.656Z |
 | إصدار Node | v22.24.0 |
 | النظام | linux |
-| إجمالي الاختبارات | 78 |
-| ناجح | 78 |
+| إجمالي الاختبارات | 87 |
+| ناجح | 87 |
 | فاشل | 0 |
 
 ## تفصيل النتائج
@@ -77,20 +77,29 @@
 | 62 | store: subscribe fires once per change | ناجح | hits=1 |
 | 63 | i18n: locales share the same keys | ناجح | 47 keys |
 | 64 | log: ring and export | ناجح | ok |
-| 65 | registry: matrix covers every module | ناجح | 67 features {"implemented":26,"tested":33,"partial":5,"blocked":3,"planned":0} |
+| 65 | registry: matrix covers every module | ناجح | 95 features {"implemented":50,"tested":37,"partial":5,"blocked":3,"planned":0} |
 | 66 | registry: statuses are valid | ناجح | ok |
 | 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.0, permissions: localFileSystem |
-| 68 | index.html: every referenced script exists on disk | ناجح | 66 scripts, 5 stylesheets |
+| 68 | index.html: every referenced script exists on disk | ناجح | 67 scripts, 5 stylesheets |
 | 69 | modules: every module file registers one unique id | ناجح | 25 modules |
 | 70 | offline: no network APIs anywhere in the source | ناجح | no fetch/XHR/WebSocket/remote URL in src, styles or manifest |
-| 71 | capabilities: report covers every module with a valid status | ناجح | node: {"FULLY SUPPORTED":10,"SUPPORTED WITH FALLBACK":6,"PARTIALLY SUPPORTED":1,"NOT SUPPORTED":0,"NOT TESTED":0} |
+| 71 | capabilities: report covers every module with a valid status | ناجح | node: {"FULLY SUPPORTED":11,"SUPPORTED WITH FALLBACK":13,"PARTIALLY SUPPORTED":1,"NOT SUPPORTED":0,"NOT TESTED":0} |
 | 72 | capabilities: a missing capability downgrades only that module | ناجح | typography=SUPPORTED WITH FALLBACK, dashboard=FULLY SUPPORTED |
 | 73 | sandbox: a failing module is contained and recorded | ناجح | failure isolated |
-| 74 | registry: tested features are backed by a passing test | ناجح | 33 features marked tested, all covered |
-| 75 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
-| 76 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
-| 77 | contact: developer link is the GitHub profile, no email or phone | ناجح | github.com/kl0l69 only |
-| 78 | version: manifest, package, panel and status bar agree | ناجح | v1.1.0 everywhere |
+| 74 | brush library: 90 presets across 10 categories with usable parameters | ناجح | 90 presets, 10 categories |
+| 75 | keyword library: 300 phrases in 15 categories, all unique | ناجح | 300 phrases |
+| 76 | resource desk: 30 curated entries, https only, unique urls | ناجح | 30 resources |
+| 77 | theme presets: 12 directions with accent, type and rationale | ناجح | 12 directions |
+| 78 | harmony engine: role counts, locks and contrast are real | ناجح | 4 role counts, locks honoured, contrast computed |
+| 79 | grid engine: every system builds lines inside the canvas | ناجح | 14 systems build |
+| 80 | bulk service: csv, validation, naming and report | ناجح | parse, validate, name, plan |
+| 81 | brand marks: plugin logo and snake are self-contained svg | ناجح | logo + anaconda svg |
+| 82 | modules: every registered module has a capability entry and features | ناجح | 8 modules registered, 95 features |
+| 83 | registry: tested features are backed by a passing test | ناجح | 37 features marked tested, all covered |
+| 84 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
+| 85 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
+| 86 | contact: developer link is the GitHub profile, no email or phone | ناجح | github.com/kl0l69 only |
+| 87 | version: manifest, package, panel and status bar agree | ناجح | v1.1.0 everywhere |
 
 ## ما يغطيه هذا التقرير وما لا يغطيه
 

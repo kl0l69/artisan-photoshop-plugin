@@ -5,7 +5,7 @@
   var A = window.ARTISAN;
   var D = A.dom, C = A.controls, UI = A.ui, I = A.icons;
 
-  A.VERSION = "1.1.0";
+  A.VERSION = "1.1.1";
   var modules = [];
   var byId = {};
   var current = null;
@@ -246,6 +246,11 @@
     return "dark";
   }
 
+  function paintBrand() {
+    var host = document.getElementById("brandLogo");
+    if (host && A.brand) host.innerHTML = A.brand.logo(26);
+  }
+
   function setTheme(theme) {
     state.theme = theme;
     ctx.theme = theme;
@@ -358,6 +363,7 @@
       if (qp.get("accent")) state.accent = qp.get("accent");
     } catch (e) { /* older host without URLSearchParams */ }
     setAccent(state.accent);
+    paintBrand();
     A.i18n.setLocale(state.lang);
     document.documentElement.dir = A.i18n.dir();
     document.documentElement.lang = state.lang;

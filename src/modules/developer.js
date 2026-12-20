@@ -9,9 +9,7 @@
     role: "Software Developer & Graphic Designer",
     roleAr: "مطور برمجيات ومصمم جرافيك",
     github: "github.com/kll0l69",
-    githubUrl: "https://github.com/kll0l69",
-    facebook: "nq703",
-    facebookUrl: "https://www.facebook.com/nq703"
+    githubUrl: "https://github.com/kll0l69"
   };
 
   function mount(root, ctx) {
@@ -22,7 +20,7 @@
     ]));
 
     var card = D.el("section", { class: "dev" });
-    card.appendChild(D.el("div", { class: "dev__mark" }, D.el("span", { class: "ico dev__snake", "data-icon": "anaconda", "data-size": 64 })));
+    card.appendChild(D.el("div", { class: "dev__mark" }, [D.el("span", { class: "dev__snake", html: (A.brand ? A.brand.anaconda(104) : "") })]));
     card.appendChild(D.el("div", { class: "dev__id" }, [
       D.el("h2", { class: "dev__name", text: DEV.name }),
       D.el("p", { class: "dev__nameAr", text: DEV.nameAr }),
@@ -31,7 +29,6 @@
 
     var rows = [
       { label: "GitHub", value: DEV.github, icon: "code", url: DEV.githubUrl },
-      { label: "فيسبوك", value: DEV.facebook, icon: "users", url: DEV.facebookUrl }
     ];
     var list = D.el("div", { class: "dev__rows" });
     rows.forEach(function (r) {

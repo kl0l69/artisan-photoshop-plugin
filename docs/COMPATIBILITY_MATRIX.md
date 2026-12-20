@@ -42,6 +42,14 @@
 | سير العمل | FULLY SUPPORTED | — |
 | فحص الجودة | FULLY SUPPORTED | — |
 | الإعدادات | SUPPORTED WITH FALLBACK | — |
+| مكتب الموارد | SUPPORTED WITH FALLBACK | — |
+| كلمات البحث | SUPPORTED WITH FALLBACK | — |
+| تناغم الألوان | SUPPORTED WITH FALLBACK | — |
+| استوديو الشبكات | SUPPORTED WITH FALLBACK | — |
+| الاتجاهات | SUPPORTED WITH FALLBACK | — |
+| التشغيل الدفعي | SUPPORTED WITH FALLBACK | — |
+| عن المطوّر | FULLY SUPPORTED | — |
+| المساعدة | SUPPORTED WITH FALLBACK | — |
 
 ## القدرات المكتشفة
 

@@ -730,6 +730,130 @@ test("sandbox: a failing module is contained and recorded", "core", () => {
   eq(sandbox.isHealthy("broken"), false);
   return "failure isolated";
 });
+/* ---------- v1.1.x: library data, engines, bulk service, brand marks ---------- */
+test("brush library: 90 presets across 10 categories with usable parameters", "brush.library", () => {
+  const lib = req("data/brushes.js");
+  eq(lib.count, 90, "brush count");
+  eq(lib.CATEGORIES.length, 10, "category count");
+  const ids = new Set(lib.all().map(p => p.id));
+  eq(ids.size, 90, "unique ids");
+  lib.all().forEach(p => {
+    assert(p.name && p.category, "preset without name/category");
+    assert(p.hardness >= 0 && p.hardness <= 1, "hardness out of range: " + p.id);
+    assert(p.flow > 0 && p.flow <= 100, "flow out of range: " + p.id);
+    assert(p.spacing > 0 && p.spacing <= 4, "spacing out of range: " + p.id);
+  });
+  eq(lib.byCategory("inking").length, 9, "inking category size");
+  assert(lib.search("حبر").length > 0, "arabic search finds nothing");
+  return lib.count + " presets, " + lib.CATEGORIES.length + " categories";
+});
+
+test("keyword library: 300 phrases in 15 categories, all unique", "kw.library", () => {
+  const kw = req("data/keywords.js");
+  eq(kw.categories.length, 15, "category count");
+  const all = [];
+  kw.categories.forEach(c => { eq(c.phrases.length, 20, "phrases in " + c.id); c.phrases.forEach(p => all.push(p.text)); });
+  eq(all.length, 300, "phrase total");
+  eq(new Set(all).size, 300, "unique phrases");
+  return all.length + " phrases";
+});
+
+test("resource desk: 30 curated entries, https only, unique urls", "res.directory", () => {
+  const res = req("data/resources.js");
+  eq(res.items.length, 30, "resource count");
+  const urls = new Set(res.items.map(i => i.url));
+  eq(urls.size, 30, "unique urls");
+  res.items.forEach(i => {
+    assert(/^https:\/\//.test(i.url), "non-https url: " + i.id);
+    assert(i.desc && i.desc.length > 10, "missing arabic description: " + i.id);
+  });
+  return res.items.length + " resources";
+});
+
+test("theme presets: 12 directions with accent, type and rationale", "themes.presets", () => {
+  const t = req("data/themePresets.js");
+  eq(t.count, 12, "theme count");
+  t.all().forEach(x => {
+    assert(/^#[0-9a-f]{6}$/i.test(x.accent), "bad accent: " + x.id);
+    assert(x.theme === "light" || x.theme === "dark", "bad theme mode: " + x.id);
+    assert(x.why && x.uses && x.uses.length, "missing rationale: " + x.id);
+  });
+  return t.count + " directions";
+});
+
+test("harmony engine: role counts, locks and contrast are real", "harm.palette", () => {
+  const H = req("graphics/harmony.js");
+  [3, 4, 5, 6].forEach(n => eq(H.palette({ count: n }).colors.length, n, "colors for " + n));
+  const locked = H.palette({ base: "#2f6f6b", count: 5, locks: { primary: "#ff0000" } });
+  const primary = locked.colors.filter(c => c.role === "primary")[0];
+  eq(primary.hex.toLowerCase(), "#ff0000", "lock ignored");
+  assert(primary.locked === true, "lock flag missing");
+  locked.contrast.forEach(p => assert(p.ratio > 1 && p.ratio <= 21, "bad contrast ratio"));
+  const sc = H.scale("#2f6f6b", 9);
+  eq(sc.tints.length, 9, "tint steps");
+  assert(sc.shades[8] !== sc.tints[8], "shades and tints identical");
+  return "4 role counts, locks honoured, contrast computed";
+});
+
+test("grid engine: every system builds lines inside the canvas", "grid.systems", () => {
+  const G = req("graphics/grid.js");
+  G.SYSTEMS.forEach(s => {
+    const r = G.build({ system: s.id, width: 1000, height: 1000 });
+    assert(r.lines.length > 0, "no lines for " + s.id);
+    r.lines.forEach(l => {
+      assert(l.length === 4, "bad line shape in " + s.id);
+      assert(l.every(v => typeof v === "number" && isFinite(v)), "non-finite coordinate in " + s.id);
+    });
+    if (["diagonal", "isometric"].indexOf(s.id) < 0) assert(G.guideList(r).length > 0, "no guides for " + s.id);
+  });
+  eq(G.SYSTEMS.length, 14, "system count");
+  return G.SYSTEMS.length + " systems build";
+});
+
+test("bulk service: csv, validation, naming and report", "bulk.csv", () => {
+  const B = req("services/bulk.js");
+  const parsed = B.parseCsv(B.SAMPLE);
+  eq(parsed.count, 2, "sample rows");
+  eq(parsed.headers.join(","), "name,title,achievement,date,id", "headers");
+  const quoted = B.parseCsv('name,note\n"سارة, أحمد","سطر, بفاصلة"\n');
+  eq(quoted.rows[0].name, "سارة, أحمد", "quoted comma");
+  const bad = B.validate([{ name: "", id: "1" }, { name: "س", id: "2" }, { name: "ص", id: "2" }], { required: ["name"], uniqueBy: "id" });
+  eq(bad.valid.length, 1, "validation accepted bad rows");
+  eq(bad.invalid, 2, "validation missed bad rows");
+  eq(B.fileName("{name}-{id}", { name: "سارة أحمد", id: "S 1" }, 0), "سارة-أحمد-S-1", "file name pattern");
+  const jobs = B.plan([{ name: "a" }, { name: "a" }], { pattern: "{name}" });
+  assert(jobs[0].name !== jobs[1].name, "duplicate file names");
+  return "parse, validate, name, plan";
+});
+
+test("brand marks: plugin logo and snake are self-contained svg", "dev.logo", () => {
+  const src = fs.readFileSync(path.join(__dirname, "..", "src/components/brand.js"), "utf8");
+  assert(/function logo/.test(src) && /function anaconda/.test(src), "brand functions missing");
+  const svg = fs.readFileSync(path.join(__dirname, "..", "assets/logo.svg"), "utf8");
+  const snake = fs.readFileSync(path.join(__dirname, "..", "assets/anaconda.svg"), "utf8");
+  [svg, snake].forEach(s => {
+    assert(s.indexOf("<svg") === 0 || s.indexOf("<svg") === 1, "not an svg file");
+    assert(/viewBox="0 0 100 100"/.test(s), "missing viewBox");
+    assert(((s.match(/<path/g) || []).length + (s.match(/<rect/g) || []).length) >= 2, "too few shapes");
+  });
+  assert(/<linearGradient/.test(svg), "logo gradient missing");
+  return "logo + anaconda svg";
+});
+
+test("modules: every registered module has a capability entry and features", "core.registry", () => {
+  const caps = req("core/capabilities.js");
+  const reg = req("core/registry.js");
+  const mods = ["resources", "keywords", "harmony", "grid", "themes", "bulk", "developer", "help"];
+  mods.forEach(m => {
+    const ev = caps.evaluate(m, { host: "browser", verified: true, caps: { LOCAL_STORAGE: true, CANVAS: true, GUIDES: true, FILE_SYSTEM: true } });
+    assert(ev.note !== "وحدة غير مسجّلة", "no capability entry for " + m);
+    assert(reg.byModule(m).length > 0, "no registry features for " + m);
+  });
+  assert(reg.all().length >= 90, "registry shrank: " + reg.all().length);
+  return mods.length + " modules registered, " + reg.all().length + " features";
+});
+
+
 test("registry: tested features are backed by a passing test", "core", () => {
   const covered = new Set(results.filter(r => r.ok && r.feature).map(r => r.feature));
   const claimed = registry.all().filter(f => f.status === "tested");
@@ -796,6 +920,7 @@ test("version: manifest, package, panel and status bar agree", "core", () => {
 });
 
 /* ---------- report ---------- */
+
 (async () => {
   for (const t of queue) {
     try {
