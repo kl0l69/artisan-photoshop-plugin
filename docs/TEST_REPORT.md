@@ -2,11 +2,11 @@
 
 | العنصر | القيمة |
 | --- | --- |
-| تاريخ التشغيل | 2026-12-20T21:27:31.406Z |
+| تاريخ التشغيل | 2026-12-20T21:29:52.297Z |
 | إصدار Node | v22.24.0 |
 | النظام | linux |
-| إجمالي الاختبارات | 90 |
-| ناجح | 90 |
+| إجمالي الاختبارات | 91 |
+| ناجح | 91 |
 | فاشل | 0 |
 
 ## تفصيل النتائج
@@ -97,12 +97,13 @@
 | 82 | modules: every registered module has a capability entry and features | ناجح | 8 modules registered, 95 features |
 | 83 | developer avatar: shipped locally as a real jpeg, no network path | ناجح | 400x400 jpeg, local path |
 | 84 | 3d snake: rendered pngs shipped with alpha and used in the ui | ناجح | 1024 + 512 alpha renders, 24/48px icon pair |
-| 85 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
-| 86 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
-| 87 | contact: developer card carries the owner's real contact links | ناجح | 6 links, opened by the host shell only |
-| 88 | help: suggestion form opens whatsapp, telegram or email with the note prefilled | ناجح | 3 channels, prefilled and encoded |
-| 89 | version: manifest, package, panel and status bar agree | ناجح | v1.1.6 everywhere |
-| 90 | registry: tested features are backed by a passing test | ناجح | 40 features marked tested, all covered |
+| 85 | photoshop: document ops are queued, so an insert cannot race the document | ناجح | insert ordered after create, 2 layers |
+| 86 | themes: five surfaces and four accents are defined | ناجح | 5 themes, 4 accents |
+| 87 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
+| 88 | contact: developer card carries the owner's real contact links | ناجح | 6 links, opened by the host shell only |
+| 89 | help: suggestion form opens whatsapp, telegram or email with the note prefilled | ناجح | 3 channels, prefilled and encoded |
+| 90 | version: manifest, package, panel and status bar agree | ناجح | v1.1.6 everywhere |
+| 91 | registry: tested features are backed by a passing test | ناجح | 40 features marked tested, all covered |
 
 ## ما يغطيه هذا التقرير وما لا يغطيه
 

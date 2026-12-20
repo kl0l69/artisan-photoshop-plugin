@@ -909,6 +909,24 @@ test("3d snake: rendered pngs shipped with alpha and used in the ui", "dev.logo"
 });
 
 
+test("photoshop: document ops are queued, so an insert cannot race the document", "core", async () => {
+  const ps = req("services/photoshop.js");
+  ps.init({ force: "simulator" });
+  const raster = req("graphics/raster.js");
+  const buf = raster.buffer(64, 64);
+  /* exactly what the modules do: create a document and insert without awaiting */
+  ps.createDocument({ width: 800, height: 600, name: "queue-test" });
+  ps.createPixelLayer(buf, { name: "queued layer" });
+  const now = ps.getDocument();
+  const landed = now ? now.layers.map(l => l.name) : [];
+  assert(landed.indexOf("queued layer") < 0, "the insert must not land before the document op finishes");
+  await new Promise(r => setTimeout(r, 60));
+  const doc = ps.getDocument();
+  assert(doc && doc.name === "queue-test", "the document created by the queue is missing");
+  assert(doc.layers.some(l => l.name === "queued layer"), "the layer insert did not land after the document");
+  return "insert ordered after create, " + doc.layers.length + " layers";
+});
+
 /* ---------- appearance and developer contact (v1.0.2) ---------- */
 test("themes: five surfaces and four accents are defined", "core", () => {
   const css = fs.readFileSync(path.join(__dirname, "..", "styles", "themes.css"), "utf8");
