@@ -6,9 +6,15 @@
 
 ## التنصيب
 
-1. نزّل `artisan-1.1.2.zip` من صفحة الإصدارات.
+1. نزّل `artisan-1.1.3.zip` من صفحة الإصدارات.
 2. فك الضغط في مجلد إضافات UXP.
 3. افتح Photoshop ثم الإضافة من قائمة الإضافات.
+
+## المطوّر
+
+<img src="assets/avatar.jpg" alt="Mohamed Hussien" width="96">
+
+Mohamed Hussein Hassan Abdel Meguid — مطوّر برمجيات ومصمم جرافيك. [github.com/kl0l69](https://github.com/kl0l69)
 
 ## الشاشات
 

@@ -265,3 +265,8 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; ba
 .brushlib__count { font-size: 12px; color: var(--fg-dim); margin-inline-start: auto; }
 .brushlib__main { display: grid; gap: 14px; }
 @media (max-width: 900px) { .brushlib { grid-template-columns: 1fr; } }
+
+.dev__avatar { display: flex; justify-content: center; }
+.dev__avatarimg { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.dev__id { text-align: center; }

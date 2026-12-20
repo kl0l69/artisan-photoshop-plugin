@@ -854,6 +854,26 @@ test("modules: every registered module has a capability entry and features", "co
 });
 
 
+
+test("developer avatar: shipped locally as a real jpeg, no network path", "dev.avatar", () => {
+  const file = path.join(__dirname, "..", "assets/avatar.jpg");
+  const buf = fs.readFileSync(file);
+  eq(buf[0], 0xFF, "not a jpeg"); eq(buf[1], 0xD8, "not a jpeg");
+  assert(buf.length > 5000, "avatar too small: " + buf.length);
+  let w = 0, h = 0, i = 2;
+  while (i < buf.length - 9) {
+    if (buf[i] !== 0xFF) { i++; continue; }
+    const m = buf[i + 1];
+    if (m >= 0xC0 && m <= 0xC3) { h = buf.readUInt16BE(i + 5); w = buf.readUInt16BE(i + 7); break; }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  eq(w, 400, "avatar width"); eq(h, 400, "avatar height");
+  const dev = fs.readFileSync(path.join(__dirname, "..", "src/modules/developer.js"), "utf8");
+  assert(dev.indexOf('src: "assets/avatar.jpg"') > 0, "card does not use the local avatar");
+  assert(!/https?:\/\/[^"']+\.(png|jpg)/.test(dev), "avatar loaded from the network");
+  return w + "x" + h + " jpeg, local path";
+});
+
 test("registry: tested features are backed by a passing test", "core", () => {
   const covered = new Set(results.filter(r => r.ok && r.feature).map(r => r.feature));
   const claimed = registry.all().filter(f => f.status === "tested");

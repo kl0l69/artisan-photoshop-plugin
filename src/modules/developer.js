@@ -21,6 +21,9 @@
 
     var card = D.el("section", { class: "dev" });
     card.appendChild(D.el("div", { class: "dev__mark" }, [D.el("span", { class: "dev__snake", html: (A.brand ? A.brand.anaconda(104) : "") })]));
+    card.appendChild(D.el("div", { class: "dev__avatar" }, [
+      D.el("img", { class: "dev__avatarimg", src: "assets/avatar.jpg", alt: "صورة المطوّر", width: 96, height: 96 })
+    ]));
     card.appendChild(D.el("div", { class: "dev__id" }, [
       D.el("h2", { class: "dev__name", text: DEV.name }),
       D.el("p", { class: "dev__nameAr", text: DEV.nameAr }),
