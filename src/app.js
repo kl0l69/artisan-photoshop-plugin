@@ -5,6 +5,7 @@
   var A = window.ARTISAN;
   var D = A.dom, C = A.controls, UI = A.ui, I = A.icons;
 
+  A.VERSION = "1.0.1";
   var modules = [];
   var byId = {};
   var current = null;
@@ -293,7 +294,7 @@
     bindHeader();
     refreshDocState();
     var ver = D.qs("#statusVer");
-    if (ver) ver.textContent = "v1.0.0";
+    if (ver) ver.textContent = "v" + (A.VERSION || "1.0.1");
     var wanted = (window.location.hash || "").replace("#", "");
     var base = wanted.split("?")[0];
     go(byId[base] ? wanted : "dashboard");

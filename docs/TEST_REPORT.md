@@ -2,7 +2,7 @@
 
 | العنصر | القيمة |
 | --- | --- |
-| تاريخ التشغيل | 2026-12-20T16:25:53.207Z |
+| تاريخ التشغيل | 2026-12-20T16:26:24.956Z |
 | إصدار Node | v22.24.0 |
 | النظام | linux |
 | إجمالي الاختبارات | 74 |
@@ -52,7 +52,7 @@
 | 37 | batch: collision policies | ناجح | 3 policies |
 | 38 | batch: pause and resume | ناجح | paused at 2, finished 6 |
 | 39 | batch: failed job retried then done | ناجح | retry ok after 2 attempts |
-| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 52ms (0.1ms/job) |
+| 40 | batch: stress 500 jobs | ناجح | 500 jobs in 55ms (0.11ms/job) |
 | 41 | export: preset table | ناجح | 13 presets |
 | 42 | export: filename pattern | ناجح | ok |
 | 43 | export: cover resize fills the frame | ناجح | 200x200 cover |
@@ -79,7 +79,7 @@
 | 64 | log: ring and export | ناجح | ok |
 | 65 | registry: matrix covers every module | ناجح | 67 features {"implemented":26,"tested":33,"partial":5,"blocked":3,"planned":0} |
 | 66 | registry: statuses are valid | ناجح | ok |
-| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.0.0, permissions: localFileSystem |
+| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.0.1, permissions: localFileSystem |
 | 68 | index.html: every referenced script exists on disk | ناجح | 51 scripts, 4 stylesheets |
 | 69 | modules: every module file registers one unique id | ناجح | 17 modules |
 | 70 | offline: no network APIs anywhere in the source | ناجح | no fetch/XHR/WebSocket/remote URL in src, styles or manifest |
