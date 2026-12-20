@@ -680,7 +680,11 @@ test("offline: no network APIs anywhere in the source", "set.offline", () => {
     const code = fs.readFileSync(full, "utf8");
     banned.forEach(b => {
       const m = code.match(b.re);
-      if (m) hits.push(target + " -> " + b.name + " x" + m.length);
+      if (!m) return;
+      /* the developer profile link is opened by the user through the host shell,
+         never requested by the panel, so it is the one allowed URL literal */
+      const allowed = m.filter(u => /^https:\/\/github\.com\/?$/.test(u));
+      if (m.length > allowed.length) hits.push(target + " -> " + b.name + " x" + (m.length - allowed.length));
     });
   }
   roots.forEach(walk);
@@ -726,6 +730,63 @@ test("registry: tested features are backed by a passing test", "core", () => {
   const unsupported = claimed.filter(f => !covered.has(f.id) && !covered.has(f.module));
   assert(unsupported.length === 0, "claimed tested without a test: " + unsupported.map(f => f.id).join(","));
   return claimed.length + " features marked tested, all covered";
+});
+
+
+/* ---------- appearance and developer contact (v1.0.2) ---------- */
+test("themes: five surfaces and four accents are defined", "core", () => {
+  const css = fs.readFileSync(path.join(__dirname, "..", "styles", "themes.css"), "utf8");
+  const themes = ["midnight", "graphite", "nord", "light", "sand"];
+  themes.forEach(id => assert(css.indexOf('[data-theme="' + id + '"]') >= 0, "theme missing: " + id));
+  const accents = ["blue", "violet", "teal", "amber"];
+  accents.forEach(id => assert(css.indexOf('[data-accent="' + id + '"]') >= 0, "accent missing: " + id));
+  const required = ["--bg-0", "--bg-1", "--bg-2", "--bg-3", "--bg-4", "--line", "--line-strong",
+    "--tx-0", "--tx-1", "--tx-2", "--tx-3", "--ac-1", "--ac-2", "--hdr-grad"];
+  themes.forEach(id => {
+    const start = css.indexOf('[data-theme="' + id + '"]');
+    const block = css.slice(start, css.indexOf("}", start));
+    required.forEach(tok => assert(block.indexOf(tok) >= 0, id + " missing " + tok));
+  });
+  return themes.length + " themes, " + accents.length + " accents";
+});
+test("themes: base.css no longer duplicates theme tokens", "core", () => {
+  const base = fs.readFileSync(path.join(__dirname, "..", "styles", "base.css"), "utf8");
+  eq(base.indexOf('[data-theme="light"]'), -1, "base.css should not duplicate theme tokens");
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  assert(html.indexOf("styles/themes.css") >= 0, "themes.css must be linked");
+  return "single source of truth";
+});
+test("contact: developer link is the GitHub profile, no email or phone", "core", () => {
+  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  assert(app.indexOf("https://github.com/kl0l69") >= 0, "contact URL missing");
+  const settings = fs.readFileSync(path.join(__dirname, "..", "src", "modules", "settings.js"), "utf8");
+  assert(settings.indexOf("A.CONTACT") >= 0, "settings must render the contact card");
+  const files = [];
+  (function walk(dir) {
+    fs.readdirSync(path.join(__dirname, "..", dir)).forEach(f => {
+      const rel = path.join(dir, f);
+      const full = path.join(__dirname, "..", rel);
+      if (fs.statSync(full).isDirectory()) walk(rel);
+      else if (/\.(js|html|css)$/.test(f)) files.push(rel);
+    });
+  })("src");
+  const leaks = files.filter(f => {
+    const code = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    const noAtRules = code.replace(/@media|@keyframes|@supports/g, "");
+    return /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(noAtRules) || /(\+20)?1[0125]\d{8}/.test(code);
+  });
+  assert(leaks.length === 0, "contact leak in: " + leaks.join(", "));
+  return "github.com/kl0l69 only";
+});
+test("version: manifest, package, panel and status bar agree", "core", () => {
+  const man = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "manifest.json"), "utf8"));
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8"));
+  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  eq(man.version, pkg.version, "manifest vs package");
+  assert(app.indexOf('A.VERSION = "' + pkg.version + '"') >= 0, "app version literal");
+  assert(html.indexOf("v" + pkg.version) >= 0, "status bar version");
+  return "v" + pkg.version + " everywhere";
 });
 
 /* ---------- report ---------- */

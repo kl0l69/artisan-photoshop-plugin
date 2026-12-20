@@ -1,0 +1,87 @@
+/* ARTISAN — theme variants. Every theme only overrides design tokens, so the
+   whole panel (all 18 modules) follows it without a single component change. */
+
+/* ---------- midnight (default, dark blue) ---------- */
+:root, [data-theme="midnight"] {
+  --bg-0: #0d0f12; --bg-1: #12151a; --bg-2: #171b21; --bg-3: #1d222a; --bg-4: #232932;
+  --bg-hover: #262d37; --bg-active: #2c3440;
+  --line: #262c35; --line-soft: #1e242c; --line-strong: #333c48;
+  --tx-0: #e9edf4; --tx-1: #aab4c3; --tx-2: #78838f; --tx-3: #55606c;
+  --ac-1: #5b8cff; --ac-2: #7ba3ff;
+  --sh-1: 0 1px 2px rgba(0,0,0,.35);
+  --sh-2: 0 6px 18px rgba(0,0,0,.38);
+  --sh-3: 0 18px 48px rgba(0,0,0,.5);
+  --hdr-grad: linear-gradient(180deg, #1a1f27, #12151a);
+  --panel-grad: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+}
+
+/* ---------- graphite (neutral dark, softer contrast) ---------- */
+[data-theme="graphite"] {
+  --bg-0: #141516; --bg-1: #1a1c1e; --bg-2: #202325; --bg-3: #272a2d; --bg-4: #2e3236;
+  --bg-hover: #33383c; --bg-active: #3a3f44;
+  --line: #2f3336; --line-soft: #262a2d; --line-strong: #414749;
+  --tx-0: #eceded; --tx-1: #b3b7ba; --tx-2: #85898c; --tx-3: #63676a;
+  --ac-1: #8f9aa6; --ac-2: #b6c0ca;
+  --sh-1: 0 1px 2px rgba(0,0,0,.3);
+  --sh-2: 0 6px 18px rgba(0,0,0,.35);
+  --sh-3: 0 18px 48px rgba(0,0,0,.45);
+  --hdr-grad: linear-gradient(180deg, #232628, #1a1c1e);
+  --panel-grad: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+}
+
+/* ---------- nord (cool slate) ---------- */
+[data-theme="nord"] {
+  --bg-0: #22262e; --bg-1: #272c35; --bg-2: #2e3440; --bg-3: #353c49; --bg-4: #3d4553;
+  --bg-hover: #414a59; --bg-active: #4a5464;
+  --line: #3b4252; --line-soft: #333a47; --line-strong: #4c566a;
+  --tx-0: #eceff4; --tx-1: #c2cad6; --tx-2: #93a0b4; --tx-3: #6f7c90;
+  --ac-1: #88c0d0; --ac-2: #a8d3df;
+  --sh-1: 0 1px 2px rgba(0,0,0,.3);
+  --sh-2: 0 6px 18px rgba(0,0,0,.32);
+  --sh-3: 0 18px 48px rgba(0,0,0,.42);
+  --hdr-grad: linear-gradient(180deg, #313845, #272c35);
+  --panel-grad: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+}
+
+/* ---------- light (clean daylight) ---------- */
+[data-theme="light"] {
+  --bg-0: #f4f6fa; --bg-1: #ffffff; --bg-2: #fbfcfe; --bg-3: #eef1f6; --bg-4: #e5e9f0;
+  --bg-hover: #eef1f7; --bg-active: #e3e8f1;
+  --line: #dfe4ec; --line-soft: #eaeef4; --line-strong: #c9d1dd;
+  --tx-0: #131820; --tx-1: #48505d; --tx-2: #6b7480; --tx-3: #939ca8;
+  --ac-1: #2f6bff; --ac-2: #2456d6;
+  --sh-1: 0 1px 2px rgba(16,24,40,.06);
+  --sh-2: 0 6px 18px rgba(16,24,40,.10);
+  --sh-3: 0 18px 48px rgba(16,24,40,.16);
+  --hdr-grad: linear-gradient(180deg, #ffffff, #f7f9fc);
+  --panel-grad: linear-gradient(180deg, rgba(16,24,40,.015), rgba(16,24,40,0));
+}
+
+/* ---------- sand (warm light) ---------- */
+[data-theme="sand"] {
+  --bg-0: #f6f1e7; --bg-1: #fffaf1; --bg-2: #fdf6ea; --bg-3: #f2e9da; --bg-4: #e9decc;
+  --bg-hover: #f2e8d8; --bg-active: #e8dbc6;
+  --line: #e0d3bd; --line-soft: #ece2d1; --line-strong: #cbb99c;
+  --tx-0: #241d13; --tx-1: #55483a; --tx-2: #7b6b57; --tx-3: #9c8b74;
+  --ac-1: #b4691f; --ac-2: #8f5216;
+  --sh-1: 0 1px 2px rgba(64,44,20,.08);
+  --sh-2: 0 6px 18px rgba(64,44,20,.12);
+  --sh-3: 0 18px 48px rgba(64,44,20,.18);
+  --hdr-grad: linear-gradient(180deg, #fffaf1, #f7efe1);
+  --panel-grad: linear-gradient(180deg, rgba(120,90,50,.02), rgba(120,90,50,0));
+}
+
+/* ---------- accent variants (independent of the surface theme) ---------- */
+[data-accent="blue"]   { --ac-1: #5b8cff; --ac-2: #7ba3ff; }
+[data-accent="violet"] { --ac-1: #8f7bff; --ac-2: #ab9bff; }
+[data-accent="teal"]   { --ac-1: #2ec4b6; --ac-2: #5ad8cc; }
+[data-accent="amber"]  { --ac-1: #f0a02a; --ac-2: #f7b957; }
+
+/* light surfaces need a darker accent to stay readable */
+[data-theme="light"][data-accent="blue"], [data-theme="sand"][data-accent="blue"] { --ac-1: #2f6bff; --ac-2: #2456d6; }
+[data-theme="light"][data-accent="violet"], [data-theme="sand"][data-accent="violet"] { --ac-1: #6a4ff0; --ac-2: #563fd0; }
+[data-theme="light"][data-accent="teal"], [data-theme="sand"][data-accent="teal"] { --ac-1: #0e8f84; --ac-2: #0a756c; }
+[data-theme="light"][data-accent="amber"], [data-theme="sand"][data-accent="amber"] { --ac-1: #a86500; --ac-2: #8a5200; }
+
+/* accent-derived tints are computed per theme so both families look right */
+:root, [data-theme] { --ac-bg: color-mix(in srgb, var(--ac-1) 14%, transparent); --ac-bg-strong: color-mix(in srgb, var(--ac-1) 26%, transparent); }

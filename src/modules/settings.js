@@ -4,7 +4,11 @@
   var A = window.ARTISAN, D = A.dom, C = A.controls, UI = A.ui;
 
   function mount(root, ctx) {
-    var st = { lang: A.i18n.getLocale(), theme: ctx.theme || "dark", tab: "general" };
+    var st = { lang: A.i18n.getLocale(), theme: ctx.theme || "midnight", tab: "general" };
+    try {
+      var tabParam = new URLSearchParams(window.location.search || "").get("tab");
+      if (tabParam) st.tab = tabParam;
+    } catch (e) { /* no query string */ }
     var body = D.el("div", { class: "settings__body" });
     var wrap = D.el("div", { class: "page page--settings" });
 
@@ -34,11 +38,43 @@
     function render() {
       D.clear(body);
       if (st.tab === "general") {
-        body.appendChild(UI.section("الواجهة", [
+        /* theme gallery: five surfaces, four accents, both applied instantly */
+        var themeGrid = D.el("div", { class: "theme-grid" }, A.THEMES.map(function (t) {
+          var card = D.el("button", { class: "theme-card" + (t.id === ctx.theme ? " is-active" : ""), type: "button" }, [
+            D.el("span", { class: "theme-card__preview", style: {
+              background: "linear-gradient(135deg," + t.swatch[0] + " 0 60%," + t.swatch[1] + " 60% 100%)" } }),
+            D.el("span", { class: "theme-card__name", text: t.ar }),
+            D.el("span", { class: "theme-card__family", text: t.family === "dark" ? "داكن" : "فاتح" })
+          ]);
+          card.addEventListener("click", function () {
+            st.theme = t.id;
+            ctx.setTheme(t.id);
+            D.qsa(".theme-card", themeGrid).forEach(function (x) { x.classList.remove("is-active"); });
+            card.classList.add("is-active");
+          });
+          return card;
+        }));
+        var accentRow = D.el("div", { class: "accent-row" }, A.ACCENTS.map(function (a) {
+          var b = D.el("button", { class: "accent" + (a.id === ctx.accent ? " is-active" : ""), type: "button", title: a.ar }, [
+            D.el("span", { class: "accent__dot", style: { background: a.id === "blue" ? "#5b8cff" : a.id === "violet" ? "#8f7bff" : a.id === "teal" ? "#2ec4b6" : "#f0a02a" } }),
+            D.el("span", { class: "accent__name", text: a.ar })
+          ]);
+          b.addEventListener("click", function () {
+            ctx.setAccent(a.id);
+            D.qsa(".accent", accentRow).forEach(function (x) { x.classList.remove("is-active"); });
+            b.classList.add("is-active");
+          });
+          return b;
+        }));
+        body.appendChild(UI.section("المظهر", [
+          D.el("p", { class: "insp__text", text: "المظهر يغيّر رموز التصميم كلها، فتتبعه كل الوحدات فورًا دون إعادة تحميل." }),
+          themeGrid,
+          D.el("p", { class: "field__label", text: "لون التمييز" }),
+          accentRow
+        ]));
+        body.appendChild(UI.section("اللغة والواجهة", [
           C.select({ label: "اللغة", value: st.lang, options: [{ value: "ar", label: "العربية" }, { value: "en", label: "English" }],
             onChange: function (v) { st.lang = v; A.i18n.setLocale(v); document.documentElement.dir = A.i18n.dir(); document.documentElement.lang = v; UI.toast("تم تغيير اللغة", "ok"); } }),
-          C.segmented({ label: "المظهر", value: st.theme, options: [{ label: "داكن", value: "dark" }, { label: "فاتح", value: "light" }],
-            onChange: function (v) { st.theme = v; ctx.setTheme(v); } }),
           C.toggle({ label: "حركات الواجهة", checked: true, onChange: function () {} })
         ]));
         body.appendChild(UI.section("البيانات", [
@@ -122,12 +158,28 @@
         }
       } else {
         var caps = ctx.ps.capabilities();
+        body.appendChild(D.el("div", { class: "devcard" }, [
+          D.el("span", { class: "devcard__logo", text: "A" }),
+          D.el("div", { class: "devcard__body" }, [
+            D.el("strong", { class: "devcard__name", text: "arsinek" }),
+            D.el("span", { class: "devcard__role", text: "تطوير ARTISAN" }),
+            D.el("a", { class: "link devcard__link", href: (A.CONTACT || {}).url || "https://github.com/kl0l69",
+              rel: "noopener noreferrer", target: "_blank", text: (A.CONTACT || {}).label || "github.com/kl0l69",
+              onclick: function (ev) {
+                ev.preventDefault();
+                var ok = ctx.openExternal ? ctx.openExternal((A.CONTACT || {}).url) : false;
+                if (!ok) UI.toast("انسخ الرابط يدويًا: " + ((A.CONTACT || {}).url || ""), "warn");
+              } })
+          ]),
+          D.el("span", { class: "devcard__ver", text: "v" + (A.VERSION || "1.0.2") })
+        ]));
         body.appendChild(UI.section("ARTISAN " + (A.VERSION || "1.0.1"), [
           D.el("p", { class: "insp__text", text: "إضافة تصميم تعمل بالكامل داخل فوتوشوب، بلا إنترنت وبلا جمع بيانات." }),
           D.el("div", { class: "insp__row" }, [D.el("span", { text: "الواجهة الخلفية" }), D.el("strong", { text: ctx.ps.isPhotoshop() ? "Photoshop UXP" : "محاكي محلي" })]),
           D.el("div", { class: "insp__row" }, [D.el("span", { text: "إصدار UXP" }), D.el("strong", { text: caps.version || "—" })]),
           D.el("div", { class: "insp__row" }, [D.el("span", { text: "طلبات الشبكة" }), D.el("strong", { text: "صفر" })]),
-          D.el("div", { class: "insp__row" }, [D.el("span", { text: "تتبّع/تحليلات" }), D.el("strong", { text: "لا يوجد" })])
+          D.el("div", { class: "insp__row" }, [D.el("span", { text: "تتبّع/تحليلات" }), D.el("strong", { text: "لا يوجد" })]),
+          D.el("div", { class: "insp__row" }, [D.el("span", { text: "رابط المطوّر" }), D.el("strong", { text: (A.CONTACT || {}).url || "" })])
         ]));
       }
       A.icons.paint(body);

@@ -5,11 +5,26 @@
   var A = window.ARTISAN;
   var D = A.dom, C = A.controls, UI = A.ui, I = A.icons;
 
-  A.VERSION = "1.0.1";
+  A.VERSION = "1.0.2";
   var modules = [];
   var byId = {};
   var current = null;
-  var state = { theme: "dark", lang: "ar", view: "dashboard" };
+  var THEMES = [
+    { id: "midnight", ar: "منتصف الليل", family: "dark", swatch: ["#0d0f12", "#5b8cff"] },
+    { id: "graphite", ar: "جرافيت", family: "dark", swatch: ["#141516", "#8f9aa6"] },
+    { id: "nord", ar: "نورد", family: "dark", swatch: ["#22262e", "#88c0d0"] },
+    { id: "light", ar: "نهاري", family: "light", swatch: ["#f4f6fa", "#2f6bff"] },
+    { id: "sand", ar: "رملي", family: "light", swatch: ["#f6f1e7", "#b4691f"] }
+  ];
+  var ACCENTS = [
+    { id: "blue", ar: "أزرق" }, { id: "violet", ar: "بنفسجي" },
+    { id: "teal", ar: "فيروزي" }, { id: "amber", ar: "كهرماني" }
+  ];
+  var CONTACT = { name: "arsinek", url: "https://github.com/kl0l69", label: "github.com/kl0l69" };
+  A.THEMES = THEMES;
+  A.ACCENTS = ACCENTS;
+  A.CONTACT = CONTACT;
+  var state = { theme: "midnight", accent: "blue", lang: "ar", view: "dashboard" };
 
   /* registry lives in core/modules.js so modules can register before app.js */
   modules = A.modules.list();
@@ -201,6 +216,12 @@
     go: go,
     rerender: function () { go(state.view); },
     setTheme: setTheme,
+    setAccent: setAccent,
+    cycleTheme: cycleTheme,
+    themes: THEMES,
+    accents: ACCENTS,
+    contact: CONTACT,
+    openExternal: openExternal,
     inspector: function (node) { var i = D.qs("#inspector"); D.clear(i); if (node) i.appendChild(node); },
     status: setStatus,
     fontInstalled: function (family) {
@@ -220,13 +241,50 @@
   };
   A.ctx = ctx;
 
+  function themeFamily(theme) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === theme) return THEMES[i].family;
+    return "dark";
+  }
+
   function setTheme(theme) {
     state.theme = theme;
     ctx.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    A.storage.set("settings", { theme: theme, lang: state.lang });
+    A.storage.set("settings", { theme: theme, accent: state.accent, lang: state.lang });
     var btn = D.qs("#btnTheme .ico");
-    if (btn) { btn.setAttribute("data-icon", theme === "dark" ? "moon" : "sun"); btn.setAttribute("data-painted", "0"); I.paint(btn); }
+    if (btn) {
+      btn.setAttribute("data-icon", themeFamily(theme) === "dark" ? "moon" : "sun");
+      btn.setAttribute("data-painted", "0");
+      I.paint(btn);
+    }
+  }
+
+  function setAccent(accent) {
+    state.accent = accent;
+    ctx.accent = accent;
+    document.documentElement.setAttribute("data-accent", accent);
+    A.storage.set("settings", { theme: state.theme, accent: accent, lang: state.lang });
+  }
+
+  /* next theme in the ring; keeps the header button useful with one click */
+  function cycleTheme() {
+    var i = 0;
+    for (var k = 0; k < THEMES.length; k++) if (THEMES[k].id === state.theme) i = k;
+    var next = THEMES[(i + 1) % THEMES.length];
+    setTheme(next.id);
+    UI.toast("المظهر: " + next.ar, "ok", 1600);
+  }
+
+  /* links open in the real browser; the panel itself never makes a request */
+  function openExternal(url) {
+    try {
+      if (typeof require === "function") {
+        var shell = require("uxp").shell;
+        if (shell && shell.openExternal) { shell.openExternal(url); return true; }
+      }
+    } catch (e) { /* not inside UXP */ }
+    try { window.open(url, "_blank", "noopener,noreferrer"); return true; }
+    catch (e2) { return false; }
   }
 
   /* command palette */
@@ -261,7 +319,13 @@
 
   function bindHeader() {
     D.qs("#btnSidebar").addEventListener("click", function () { document.body.classList.toggle("sidebar-open"); });
-    D.qs("#btnTheme").addEventListener("click", function () { setTheme(state.theme === "dark" ? "light" : "dark"); });
+    D.qs("#btnTheme").addEventListener("click", function (e) {
+      if (e.shiftKey) { cycleTheme(); return; }
+      var next = themeFamily(state.theme) === "dark" ? "light" : "midnight";
+      setTheme(next);
+      UI.toast("المظهر: " + (next === "light" ? "نهاري" : "منتصف الليل"), "ok", 1400);
+    });
+    D.qs("#btnTheme").addEventListener("contextmenu", function (e) { e.preventDefault(); cycleTheme(); });
     D.qs("#btnSearch").addEventListener("click", openPalette);
     D.qs("#btnSettings").addEventListener("click", function () { go("settings"); });
     D.qs("#btnHelp").addEventListener("click", function () {
@@ -283,9 +347,17 @@
 
   async function boot() {
     A.photoshop.init();
-    var saved = await A.storage.get("settings", { theme: "dark", lang: "ar" });
-    state.theme = saved.theme || "dark";
+    var saved = await A.storage.get("settings", { theme: "midnight", accent: "blue", lang: "ar" });
+    state.theme = saved.theme === "dark" ? "midnight" : (saved.theme || "midnight");
+    state.accent = saved.accent || "blue";
     state.lang = saved.lang || "ar";
+    /* ?theme=…&accent=… is used only to capture documentation screenshots */
+    try {
+      var qp = new URLSearchParams(window.location.search || "");
+      if (qp.get("theme")) state.theme = qp.get("theme");
+      if (qp.get("accent")) state.accent = qp.get("accent");
+    } catch (e) { /* older host without URLSearchParams */ }
+    setAccent(state.accent);
     A.i18n.setLocale(state.lang);
     document.documentElement.dir = A.i18n.dir();
     document.documentElement.lang = state.lang;

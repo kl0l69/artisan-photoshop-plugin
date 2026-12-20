@@ -17,7 +17,7 @@ button { font: inherit; color: inherit; }
 .hdr {
   display: flex; align-items: center; gap: var(--s2);
   height: 48px; flex: 0 0 48px; padding: 0 var(--s3);
-  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  background: var(--hdr-grad, linear-gradient(180deg, var(--bg-2), var(--bg-1)));
   border-bottom: 1px solid var(--line); position: relative; z-index: 20;
 }
 .hdr__brand { display: flex; align-items: center; gap: 8px; }
@@ -87,16 +87,6 @@ button { font: inherit; color: inherit; }
 .ico { display: inline-grid; place-items: center; color: currentColor; }
 .ico--sm .icon { width: 15px; height: 15px; }
 
-/* ---------- light theme ---------- */
-[data-theme="light"] {
-  --bg-0: #f4f6fa; --bg-1: #ffffff; --bg-2: #fbfcfe; --bg-3: #eef1f6; --bg-4: #e5e9f0;
-  --bg-hover: #eef1f7; --bg-active: #e3e8f1;
-  --line: #dfe4ec; --line-soft: #eaeef4; --line-strong: #c9d1dd;
-  --tx-0: #131820; --tx-1: #48505d; --tx-2: #6b7480; --tx-3: #939ca8;
-  --ac-1: #2f6bff; --ac-2: #2456d6; --ac-bg: rgba(47,107,255,.10); --ac-bg-strong: rgba(47,107,255,.20);
-  --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
-}
-[data-theme="light"] .hdr { background: linear-gradient(180deg, #fff, #f7f9fc); }
 
 /* ---------- narrow panel (Photoshop docked size) ---------- */
 @media (max-width: 900px) {
