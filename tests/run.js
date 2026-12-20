@@ -687,7 +687,8 @@ test("offline: no network APIs anywhere in the source", "set.offline", () => {
          themselves through the host shell; nothing in them is ever requested */
       const dataOnly = b.name === "remote URL" &&
         (/^src\/data\//.test(target) || target === "src/modules/developer.js" ||
-         target === "src/modules/keywords.js" || target === "src/modules/resources.js");
+         target === "src/modules/keywords.js" || target === "src/modules/resources.js" ||
+         target === "src/modules/help.js");
       if (dataOnly) return;
       const allowed = m.filter(u => /^https:\/\/github\.com\/?$/.test(u));
       if (m.length > allowed.length) hits.push(target + " -> " + b.name + " x" + (m.length - allowed.length));
@@ -874,6 +875,30 @@ test("developer avatar: shipped locally as a real jpeg, no network path", "dev.a
   return w + "x" + h + " jpeg, local path";
 });
 
+
+test("3d snake: rendered pngs shipped with alpha and used in the ui", "dev.logo", () => {
+  const png = f => fs.readFileSync(path.join(__dirname, "..", "assets", f));
+  const isPng = b => b[0] === 0x89 && b.toString("ascii", 1, 4) === "PNG";
+  const size = b => ({ w: b.readUInt32BE(16), h: b.readUInt32BE(20), colorType: b[25] });
+  const full = png("anaconda-3d.png"), head = png("anaconda-3d-head.png");
+  assert(isPng(full) && isPng(head), "snake renders must be png");
+  const f = size(full), h = size(head);
+  eq(f.w, 1024, "full render width"); eq(f.h, 1024, "full render height");
+  eq(h.w, 512, "head render width");
+  assert(f.colorType === 6 && h.colorType === 6, "renders must carry an alpha channel");
+  assert(full.length > 100000 && head.length > 50000, "renders look empty");
+  const dev = fs.readFileSync(path.join(__dirname, "..", "src/modules/developer.js"), "utf8");
+  const help = fs.readFileSync(path.join(__dirname, "..", "src/modules/help.js"), "utf8");
+  assert(dev.indexOf('src: "assets/anaconda-3d-head.png"') > 0, "developer card does not use the 3d snake");
+  assert(help.indexOf('src: "assets/anaconda-3d-head.png"') > 0, "help page does not use the 3d snake");
+  const icon = fs.readFileSync(path.join(__dirname, "..", "icons/dark.png"));
+  assert(isPng(icon), "panel icon is not a png");
+  const i = size(icon);
+  eq(i.w, 48, "panel icon width");
+  assert(i.colorType === 6, "panel icon needs alpha");
+  return "1024 + 512 alpha renders, 48px icon";
+});
+
 test("registry: tested features are backed by a passing test", "core", () => {
   const covered = new Set(results.filter(r => r.ok && r.feature).map(r => r.feature));
   const claimed = registry.all().filter(f => f.status === "tested");
@@ -906,27 +931,32 @@ test("themes: base.css no longer duplicates theme tokens", "core", () => {
   assert(html.indexOf("styles/themes.css") >= 0, "themes.css must be linked");
   return "single source of truth";
 });
-test("contact: developer link is the GitHub profile, no email or phone", "core", () => {
-  const app = fs.readFileSync(path.join(__dirname, "..", "src", "app.js"), "utf8");
-  assert(app.indexOf("https://github.com/kl0l69") >= 0, "contact URL missing");
-  const settings = fs.readFileSync(path.join(__dirname, "..", "src", "modules", "settings.js"), "utf8");
-  assert(settings.indexOf("A.CONTACT") >= 0, "settings must render the contact card");
-  const files = [];
-  (function walk(dir) {
-    fs.readdirSync(path.join(__dirname, "..", dir)).forEach(f => {
-      const rel = path.join(dir, f);
-      const full = path.join(__dirname, "..", rel);
-      if (fs.statSync(full).isDirectory()) walk(rel);
-      else if (/\.(js|html|css)$/.test(f)) files.push(rel);
-    });
-  })("src");
-  const leaks = files.filter(f => {
-    const code = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-    const noAtRules = code.replace(/@media|@keyframes|@supports/g, "");
-    return /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(noAtRules) || /(\+20)?1[0125]\d{8}/.test(code);
-  });
-  assert(leaks.length === 0, "contact leak in: " + leaks.join(", "));
-  return "github.com/kl0l69 only";
+test("contact: developer card carries the owner's real contact links", "core", () => {
+  const dev = fs.readFileSync(path.join(__dirname, "..", "src", "modules", "developer.js"), "utf8");
+  const expected = [
+    "https://wa.me/201023089272", "https://wa.me/201141345223",
+    "https://instagram.com/kl0l69", "https://t.me/nllo7",
+    "mailto:ayrn194@gmail.com", "https://github.com/kl0l69"
+  ];
+  expected.forEach(u => assert(dev.indexOf(u) >= 0, "missing contact link: " + u));
+  assert(dev.indexOf("+201023089272") >= 0 && dev.indexOf("+201141345223") >= 0, "phone numbers missing");
+  assert(dev.indexOf("ayrn194@gmail.com") >= 0, "email missing");
+  assert(!/\bfetch\s*\(|XMLHttpRequest/.test(dev), "contact card must not call the network");
+  return expected.length + " links, opened by the host shell only";
+});
+
+test("help: suggestion form opens whatsapp, telegram or email with the note prefilled", "help.feedback", () => {
+  const help = fs.readFileSync(path.join(__dirname, "..", "src", "modules", "help.js"), "utf8");
+  assert(help.indexOf('"https://wa.me/201023089272?text="') >= 0, "whatsapp target missing");
+  assert(help.indexOf('"https://t.me/nllo7?text="') >= 0, "telegram target missing");
+  assert(help.indexOf('"mailto:ayrn194@gmail.com?subject="') >= 0, "mail target missing");
+  assert(help.indexOf("encodeURIComponent(body)") >= 0, "note is not url-encoded");
+  assert(help.indexOf("ctx.openExternal(url)") >= 0, "form does not open the host shell");
+  assert(!/\bfetch\s*\(|XMLHttpRequest/.test(help), "form must not post anywhere itself");
+  const body = "سطر أول\nسطر ثانٍ & ?";
+  const url = "https://wa.me/201023089272?text=" + encodeURIComponent(body);
+  assert(url.indexOf("\n") < 0 && url.indexOf("%0A") > 0, "newlines not encoded");
+  return "3 channels, prefilled and encoded";
 });
 test("version: manifest, package, panel and status bar agree", "core", () => {
   const man = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "manifest.json"), "utf8"));

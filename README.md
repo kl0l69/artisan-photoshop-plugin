@@ -6,7 +6,7 @@
 
 ## التنصيب
 
-1. نزّل `artisan-1.1.3.zip` من صفحة الإصدارات.
+1. نزّل `artisan-1.1.4.zip` من صفحة الإصدارات.
 2. فك الضغط في مجلد إضافات UXP.
 3. افتح Photoshop ثم الإضافة من قائمة الإضافات.
 
@@ -14,7 +14,15 @@
 
 <img src="assets/avatar.jpg" alt="Mohamed Hussien" width="96">
 
-Mohamed Hussein Hassan Abdel Meguid — مطوّر برمجيات ومصمم جرافيك. [github.com/kl0l69](https://github.com/kl0l69)
+Mohamed Hussein Hassan Abdel Meguid — مطوّر برمجيات ومصمم جرافيك.
+
+- واتساب: [+201023089272](https://wa.me/201023089272) · [+201141345223](https://wa.me/201141345223)
+- إنستغرام: [@kl0l69](https://instagram.com/kl0l69)
+- تيليغرام: [@nllo7](https://t.me/nllo7)
+- البريد: [ayrn194@gmail.com](mailto:ayrn194@gmail.com)
+- GitHub: [github.com/kl0l69](https://github.com/kl0l69)
+
+<img src="assets/anaconda-3d.png" alt="Anaconda" width="180">
 
 ## الشاشات
 

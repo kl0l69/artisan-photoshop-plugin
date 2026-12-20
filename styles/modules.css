@@ -270,3 +270,7 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; ba
 .dev__avatarimg { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);
   box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 .dev__id { text-align: center; }
+
+.page__headmark { display: flex; align-items: center; gap: 12px; }
+.page__mark { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+.dev__snake { width: 104px; height: 104px; object-fit: contain; }

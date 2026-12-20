@@ -8,8 +8,13 @@
     nameAr: "محمد حسين حسن عبد المجيد",
     role: "Software Developer & Graphic Designer",
     roleAr: "مطور برمجيات ومصمم جرافيك",
-    github: "github.com/kll0l69",
-    githubUrl: "https://github.com/kll0l69"
+    whatsapp: "+201023089272",
+    whatsapp2: "+201141345223",
+    instagram: "@kl0l69",
+    telegram: "@nllo7",
+    github: "github.com/kl0l69",
+    email: "ayrn194@gmail.com",
+    githubUrl: "https://github.com/kl0l69"
   };
 
   function mount(root, ctx) {
@@ -20,7 +25,7 @@
     ]));
 
     var card = D.el("section", { class: "dev" });
-    card.appendChild(D.el("div", { class: "dev__mark" }, [D.el("span", { class: "dev__snake", html: (A.brand ? A.brand.anaconda(104) : "") })]));
+    card.appendChild(D.el("div", { class: "dev__mark" }, [D.el("img", { class: "dev__snake", src: "assets/anaconda-3d-head.png", alt: "شعار المطوّر", width: 104, height: 104 })]));
     card.appendChild(D.el("div", { class: "dev__avatar" }, [
       D.el("img", { class: "dev__avatarimg", src: "assets/avatar.jpg", alt: "صورة المطوّر", width: 96, height: 96 })
     ]));
@@ -31,7 +36,12 @@
     ]));
 
     var rows = [
-      { label: "GitHub", value: DEV.github, icon: "code", url: DEV.githubUrl },
+      { label: "واتساب", value: DEV.whatsapp, icon: "phone", url: "https://wa.me/201023089272", copy: DEV.whatsapp },
+      { label: "واتساب", value: DEV.whatsapp2, icon: "phone", url: "https://wa.me/201141345223", copy: DEV.whatsapp2 },
+      { label: "إنستغرام", value: DEV.instagram, icon: "camera", url: "https://instagram.com/kl0l69" },
+      { label: "تيليغرام", value: DEV.telegram, icon: "send", url: "https://t.me/nllo7" },
+      { label: "البريد", value: DEV.email, icon: "mail", url: "mailto:ayrn194@gmail.com", copy: DEV.email },
+      { label: "GitHub", value: DEV.github, icon: "code", url: DEV.githubUrl }
     ];
     var list = D.el("div", { class: "dev__rows" });
     rows.forEach(function (r) {
