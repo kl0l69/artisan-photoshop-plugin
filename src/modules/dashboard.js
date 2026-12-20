@@ -14,7 +14,7 @@
       ]),
       D.el("div", { class: "page__badges" }, [
         UI.badge(A.i18n.t("status.offline"), "ok"),
-        UI.badge("v1.0.0", "neutral")
+        UI.badge("v" + (A.VERSION || "1.0.1"), "neutral")
       ])
     ]));
 

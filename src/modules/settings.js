@@ -122,7 +122,7 @@
         }
       } else {
         var caps = ctx.ps.capabilities();
-        body.appendChild(UI.section("ARTISAN 1.0.0", [
+        body.appendChild(UI.section("ARTISAN " + (A.VERSION || "1.0.1"), [
           D.el("p", { class: "insp__text", text: "إضافة تصميم تعمل بالكامل داخل فوتوشوب، بلا إنترنت وبلا جمع بيانات." }),
           D.el("div", { class: "insp__row" }, [D.el("span", { text: "الواجهة الخلفية" }), D.el("strong", { text: ctx.ps.isPhotoshop() ? "Photoshop UXP" : "محاكي محلي" })]),
           D.el("div", { class: "insp__row" }, [D.el("span", { text: "إصدار UXP" }), D.el("strong", { text: caps.version || "—" })]),
@@ -167,7 +167,7 @@
 
     ctx.inspector(D.el("div", { class: "insp" }, [
       D.el("h4", { class: "insp__title", text: "الإصدار" }),
-      D.el("div", { class: "insp__row" }, [D.el("span", { text: "الإصدار" }), D.el("strong", { text: "1.0.0" })]),
+      D.el("div", { class: "insp__row" }, [D.el("span", { text: "الإصدار" }), D.el("strong", { text: A.VERSION || "1.0.1" })]),
       D.el("div", { class: "insp__row" }, [D.el("span", { text: "الترخيص" }), D.el("strong", { text: "MIT" })]),
       D.el("p", { class: "insp__note", text: "لا تُخزَّن كلمات مرور أو بيانات بنكية. الإضافة لا تطلب أي صلاحية شبكة في manifest." })
     ]));
