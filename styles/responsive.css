@@ -1,0 +1,88 @@
+/* ARTISAN — RTL typography fixes and panel-size responsiveness.
+   Loaded last so it wins over the base sheets without editing them. */
+
+/* 1. Arabic text: letter-spacing breaks the joins between letters and bunches
+   glyphs together, which is what "النص داخل على بعضه" looks like. Anything that
+   can carry Arabic gets normal tracking and a line box tall enough for the
+   ascenders and the dots under the letters. */
+body,
+.hdr__name, .nav__label, .insp__title, .section__title, .page__title,
+.tex-group__title, .statusbar__item, .kpi__label, .brand, .badge,
+.btn, .input, .select, .nav__text, .faq__q, .res__name, .theme__name {
+  letter-spacing: normal !important;
+}
+body { line-height: 1.8; }
+.page__title { line-height: 1.55; }
+.section__title, .insp__title { line-height: 1.7; }
+.kpi__value, .statusbar__item { line-height: 1.6; }
+p, .insp__text, .insp__note, .faq__a, .res__desc, .theme__why, .hint, .notice {
+  line-height: 1.85; overflow-wrap: anywhere;
+}
+.nav__text, .hdr__doctext, .asset__name, .batch-log__name { line-height: 1.7; }
+
+/* 2. Nothing may be wider than the panel, and flex/grid children must be able
+   to shrink below their content size. */
+img, svg, canvas { max-width: 100%; height: auto; }
+.main, .view, .page, .card, .section, .row, .field { min-width: 0; }
+.fontlist__name { min-width: 0 !important; }
+.statusbar__item { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hdr__brand { min-width: 0; }
+.hdr__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 3. Panel widths a designer actually drags to. */
+@media (max-width: 760px) {
+  .inspector { display: none; }              /* its content is repeated in the page body */
+  .view { padding: var(--s3) var(--s3) var(--s8); }
+  .page { gap: var(--s2); }
+}
+@media (max-width: 560px) {
+  .hdr { height: 44px; flex: 0 0 44px; padding: 0 var(--s2); gap: 6px; }
+  .hdr__doc { max-width: 38%; padding: 3px 8px; }
+  .hdr__doctext { font-size: 10px; }
+  .view { padding: var(--s2) var(--s2) var(--s6); }
+  .statusbar { flex-wrap: wrap; row-gap: 2px; padding: 4px var(--s2); }
+  .statusbar__sep { display: none; }
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toast { min-width: 0; max-width: 92%; }
+}
+@media (max-width: 420px) {
+  .hdr__name { display: none; }              /* logo mark stays, wordmark goes */
+  .hdr__doc { max-width: 34%; }
+  .tex-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+  .asset-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .kpis, .snap, .type-stats { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+  .btn { padding: 7px 9px; }
+}
+@media (max-width: 320px) {
+  .hdr__doc { display: none; }               /* the dot alone carries doc state */
+  .view { padding: var(--s2) var(--s1) var(--s5); }
+  .tex-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .kpis, .snap, .type-stats, .quick { grid-template-columns: 1fr; }
+}
+
+/* 4. Short panels scroll instead of clipping. */
+@media (max-height: 520px) {
+  .hdr { height: 40px; flex: 0 0 40px; }
+  .view { padding-top: var(--s2); }
+  .statusbar { padding: 3px var(--s3); }
+  .statusbar__item { font-size: 10px; }
+}
+
+/* 5. Dragged wide: no capped page width, so the panel uses the space it is given. */
+.page { max-width: none !important; }
+@media (min-width: 1000px) {
+  .cols { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+  .cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .asset-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}
+@media (min-width: 1400px) {
+  .asset-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .tex-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+}
+/* 6. KPI values were clipping their own line box. */
+.kpi__value { line-height: 1.5 !important; padding-block: 2px; }
+
+/* 7. Inline text boxes must be able to shrink and wrap instead of pushing out. */
+strong, span, b, em, code, kbd, small, label { overflow-wrap: anywhere; }
+.type-stats > *, .kpis > *, .snap > * { min-width: 0; }
+.type-stats { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); }
