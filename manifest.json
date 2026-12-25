@@ -1,12 +1,16 @@
 {
-  "manifestVersion": 5,
+  "manifestVersion": 4,
   "id": "com.arsinek.artisanuxp",
   "name": "ARTISAN",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "main": "index.html",
   "host": {
     "app": "PS",
-    "minVersion": "23.3.0"
+    "minVersion": "23.0.0",
+    "data": {
+      "apiVersion": 2,
+      "loadEvent": "use"
+    }
   },
   "entrypoints": [
     {
@@ -76,7 +80,7 @@
         "darkest"
       ],
       "species": [
-        "pluginList"
+        "generic"
       ]
     },
     {
@@ -92,18 +96,8 @@
         "light"
       ],
       "species": [
-        "pluginList"
+        "generic"
       ]
     }
-  ],
-  "requiredPermissions": {
-    "localFileSystem": "request",
-    "clipboard": "readAndWrite",
-    "launchProcess": {
-      "schemes": [
-        "https",
-        "mailto"
-      ]
-    }
-  }
+  ]
 }

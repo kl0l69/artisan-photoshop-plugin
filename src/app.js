@@ -5,7 +5,7 @@
   var A = window.ARTISAN;
   var D = A.dom, C = A.controls, UI = A.ui, I = A.icons;
 
-  A.VERSION = "1.1.8";
+  A.VERSION = "1.1.9";
   var modules = [];
   var byId = {};
   var current = null;

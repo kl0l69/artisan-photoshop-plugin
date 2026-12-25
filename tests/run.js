@@ -619,12 +619,13 @@ test("registry: statuses are valid", "core", () => {
 
 
 /* ---------- packaging, manifest and offline audit (final directive §5, §8, §9) ---------- */
-test("manifest: valid v5 panel manifest with no network permission", "set.offline", () => {
+test("manifest: v4 panel manifest with DOM apiVersion 2, no network permission", "set.offline", () => {
   const raw = fs.readFileSync(path.join(__dirname, "..", "manifest.json"), "utf8");
   const m = JSON.parse(raw);
-  eq(m.manifestVersion, 5);
+  eq(m.manifestVersion, 4);
   eq(m.host.app, "PS");
-  assert(m.host.minVersion, "minVersion missing");
+  assert(m.host.data && m.host.data.apiVersion === 2, "apiVersion 2 is required for the DOM API the panel uses");
+  eq(m.host.minVersion, "23.0.0");
   assert(Array.isArray(m.entrypoints) && m.entrypoints.length === 1, "one panel entrypoint");
   eq(m.entrypoints[0].type, "panel");
   assert(m.entrypoints[0].id, "entrypoint id missing");
@@ -632,13 +633,12 @@ test("manifest: valid v5 panel manifest with no network permission", "set.offlin
   const perms = m.requiredPermissions || {};
   assert(!perms.network, "network permission must never be requested");
   assert(!perms.webview, "webview permission not used");
-  assert(perms.localFileSystem === "request", "local filesystem must be on request");
+  assert(!perms.launchProcess, "launchProcess is a manifest v5 permission");
   m.entrypoints[0].icons.forEach(icon => {
     assert(fs.existsSync(path.join(__dirname, "..", icon.path)), "icon file missing: " + icon.path);
   });
-  return "v" + m.version + ", permissions: " + Object.keys(perms).join(",");
-});
-test("index.html: every referenced script exists on disk", "core", () => {
+  return "v" + m.version + ", manifest v4, apiVersion 2";
+});test("index.html: every referenced script exists on disk", "core", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const srcs = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
   assert(srcs.length > 30, "scripts " + srcs.length);
