@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>ARTISAN Lite</title>
+<style>
+  :root{
+    --bg:#12151a; --card:#171b21; --line:#262c35; --tx:#e9edf4; --tx2:#98a3b2; --tx3:#66707c;
+    --ac:#5b8cff; --ok:#3fb950; --err:#f85149; --warn:#d29922;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--tx);
+       font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;
+       font-size:13px;line-height:1.85;direction:rtl;overflow:hidden;
+       display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:10px;padding:12px 14px;
+         background:linear-gradient(180deg,#1b2029,#151920);border-bottom:1px solid var(--line)}
+  .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:700;
+        background:linear-gradient(140deg,#5b8cff,#a06bff);color:#fff}
+  .brand{font-weight:700;letter-spacing:0}
+  .brand small{display:block;font-weight:400;font-size:11px;color:var(--tx3);letter-spacing:0;line-height:1.4}
+  main{flex:1;overflow:auto;padding:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+  .row+.row{border-top:1px solid #1e242c}
+  .k{color:var(--tx2);font-size:12px}
+  .v{font-variant-numeric:tabular-nums;font-size:12px;color:var(--tx)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--tx3);display:inline-block;margin-inline-end:6px}
+  .dot.ok{background:var(--ok)} .dot.err{background:var(--err)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+         background:#1d222a;color:var(--tx);padding:9px 12px;width:100%;text-align:center;
+         line-height:1.6;transition:background .12s,border-color .12s}
+  button:hover{background:#242b35}
+  button.primary{background:linear-gradient(180deg,#5b8cff,#4a7cf0);border-color:#4a7cf0;color:#fff;font-weight:600}
+  button.primary:hover{background:linear-gradient(180deg,#6b98ff,#5585f5)}
+  button+button{margin-top:8px}
+  button:disabled{opacity:.55;cursor:default}
+  .hint{color:var(--tx3);font-size:11.5px;line-height:1.7;margin:8px 0 0}
+  footer{border-top:1px solid var(--line);padding:8px 12px;background:#141821;
+         font-size:11px;color:var(--tx2);display:flex;justify-content:space-between;gap:8px}
+  #err{display:none;background:#2a1414;border-top:1px solid #4a1f1f;color:#ffb4a2;
+       font:11.5px/1.6 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;
+       padding:8px 10px;max-height:38%;overflow:auto;white-space:pre-wrap}
+  #err.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">A</div>
+  <div class="brand">ARTISAN Lite<small>نسخة صغيرة للتأكد إن اللوحة بتفتح وبتوصل للمستند</small></div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="row"><span class="k">حالة الاتصال بفوتوشوب</span><span class="v"><span class="dot" id="dot"></span><span id="link">جارٍ الفحص…</span></span></div>
+    <div class="row"><span class="k">إصدار فوتوشوب</span><span class="v" id="psv">—</span></div>
+    <div class="row"><span class="k">إصدار UXP</span><span class="v" id="uxpv">—</span></div>
+    <div class="row"><span class="k">المستند المفتوح</span><span class="v" id="doc">—</span></div>
+  </div>
+
+  <div class="card">
+    <button class="primary" id="btnLayer">أضف طبقة ARTISAN للمستند</button>
+    <button id="btnDoc">أنشئ مستند 1000×1000</button>
+    <p class="hint">لو مفيش مستند مفتوح، الزر الأول هيعمل مستند جديد الأول وبعدين يضيف الطبقة. أي خطأ بيظهر هنا وفي الشريط الأحمر تحت.</p>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="k">آخر نتيجة</span><span class="v" id="last">لسه مفيش</span></div>
+  </div>
+</main>
+
+<footer>
+  <span>ARTISAN Lite v1.0.0</span>
+  <span id="env">—</span>
+</footer>
+<div id="err"></div>
+
+<script src="panel.js"></script>
+</body>
+</html>

@@ -4,6 +4,12 @@
 
 <img src="assets/logo.svg" alt="ARTISAN" width="72">
 
+## نسخة Lite
+
+نسخة صغيرة مستقلة بمعرّف `com.arsinek.artisanlite`، بتشتغل على فوتوشوب 22.0.0 وأحدث، وهدفها تتأكد إن اللوحة بتفتح وبتوصل للمستند قبل أي حاجة تانية:
+[ARTISAN-Lite-1.0.0-dev.zip](https://github.com/kl0l69/artisan-photoshop-plugin/releases/download/lite-v1.0.0/ARTISAN-Lite-1.0.0-dev.zip)
+
+
 ## التنصيب
 
 الطريقة الأولى، ولا تمرّ على Creative Cloud:
