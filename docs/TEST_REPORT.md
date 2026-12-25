@@ -79,7 +79,7 @@
 | 64 | log: ring and export | ناجح | ok |
 | 65 | registry: matrix covers every module | ناجح | 95 features {"implemented":47,"tested":40,"partial":5,"blocked":3,"planned":0} |
 | 66 | registry: statuses are valid | ناجح | ok |
-| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.6, permissions: localFileSystem,clipboard,launchProcess |
+| 67 | manifest: valid v5 panel manifest with no network permission | ناجح | v1.1.7, permissions: localFileSystem,clipboard,launchProcess |
 | 68 | index.html: every referenced script exists on disk | ناجح | 67 scripts, 5 stylesheets |
 | 69 | modules: every module file registers one unique id | ناجح | 25 modules |
 | 70 | offline: no network APIs anywhere in the source | ناجح | no fetch/XHR/WebSocket/remote URL in src, styles or manifest |
@@ -102,7 +102,7 @@
 | 87 | themes: base.css no longer duplicates theme tokens | ناجح | single source of truth |
 | 88 | contact: developer card carries the owner's real contact links | ناجح | 6 links, opened by the host shell only |
 | 89 | help: suggestion form opens whatsapp, telegram or email with the note prefilled | ناجح | 3 channels, prefilled and encoded |
-| 90 | version: manifest, package, panel and status bar agree | ناجح | v1.1.6 everywhere |
+| 90 | version: manifest, package, panel and status bar agree | ناجح | v1.1.7 everywhere |
 | 91 | registry: tested features are backed by a passing test | ناجح | 40 features marked tested, all covered |
 
 ## ما يغطيه هذا التقرير وما لا يغطيه

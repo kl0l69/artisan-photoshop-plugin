@@ -6,41 +6,41 @@
 | --- | --- |
 | Photoshop | 23.3.0 أو أحدث (Manifest v5) |
 | نظام التشغيل | Windows 10+ أو macOS 11+ |
-| اتصال بالإنترنت | غير مطلوب لتشغيل الإضافة |
+| اتصال بالإنترنت | غير مطلوب للتشغيل |
 
 لمعرفة إصدار فوتوشوب: **Help ← About Photoshop** على ويندوز، أو **Photoshop ← About Photoshop** على ماك.
 إن كان الإصدار أقدم من 23.3 فلن تُحمَّل الإضافة إطلاقًا، ولا يظهر لها أي أثر في القوائم.
 
-## 2. الطريقة الأولى: ملف `.ccx` (الأسهل)
+معرّف الإضافة في هذا الإصدار: `com.arsinek.artisanuxp`. وهو معرّف جديد مقصود، حتى لا يتعارض التثبيت مع أي نسخة قديمة سُجّلت على الجهاز من قبل.
 
-1. نزّل `ARTISAN-1.1.6.ccx`.
+## 2. الطريقة الأولى: مجلد داخل Plugins\External (لا تحتاج Creative Cloud)
+
+هذه الطريقة لا تمرّ على مثبّت Creative Cloud إطلاقًا، وهي الموصى بها إن ظهر خطأ أثناء تثبيت ملف `.ccx`.
+
+1. نزّل `ARTISAN-1.1.7-dev.zip` وفك ضغطه؛ ستحصل على مجلد اسمه `com.arsinek.artisanuxp`.
+2. افتح فوتوشوب، ثم **Edit ← Preferences ← Plugins** على ويندوز أو **Photoshop ← Settings ← Plugins** على ماك.
+3. علّم على **Enable Developer Mode** واضغط **OK**.
+4. اقفل فوتوشوب بالكامل، من كل النوافذ.
+5. افتح مستكشف الملفات، والصق في شريط العنوان: `%APPDATA%\Adobe\UXP\Plugins` ثم Enter. لو مجلد `External` غير موجود، أنشئه بهذا الاسم بالضبط.
+6. انقل مجلد `com.arsinek.artisanuxp` إلى داخل `External`، بحيث يصبح المسار:
+   `%APPDATA%\Adobe\UXP\Plugins\External\com.arsinek.artisanuxp\manifest.json`
+7. افتح فوتوشوب، واختر **ARTISAN** من قائمة **Plugins**.
+
+فوتوشوب يحتفظ بقائمة إضافات مخزّنة في `%APPDATA%\Adobe\UXP\PluginsInfo\v1`. لو نسخت المجلد ولم تظهر الإضافة، امسح مجلد `v1` هذا (أو ملف `PS.json` داخله) وأعد تشغيل فوتوشوب؛ سيعيد بناء القائمة من المجلدات.
+
+## 3. الطريقة الثانية: ملف `.ccx`
+
+1. نزّل `ARTISAN-1.1.7.ccx`.
 2. دبل كليك على الملف. يتولى **Adobe Creative Cloud Desktop** التثبيت (لازم يكون مثبتًا ومسجّلًا الدخول).
 3. اقفل فوتوشوب **بالكامل** ثم افتحه من جديد.
 4. من قائمة **Plugins** في الشريط العلوي اختر **ARTISAN**.
 
-لو لم يفتح Creative Cloud، أو ظهر خطأ أثناء التثبيت، استخدم الطريقة الثانية؛ فهي لا تحتاج Creative Cloud أصلًا.
+لو ظهرت رسالة مثل «تعذّر تثبيت الإضافة، برجاء المحاولة مرة أخرى» أو «Creative Cloud cannot open files of this type»، فالمشكلة في المثبّت نفسه ولا علاقة لها بالإضافة: استخدم الطريقة الأولى، أو اربط ملف `.ccx` بـ `UnifiedPluginInstallerAgent` (كليك يمين ← Open with).
 
-## 3. الطريقة الثانية: نسخ المجلد يدويًا (بدون Creative Cloud)
-
-1. نزّل `artisan-1.1.6.zip` وفك ضغطه؛ ستحصل على مجلد اسمه `artisan`.
-2. انسخ المجلد وأعد تسميته إلى `com.arsinek.artisan` ثم ضعه داخل:
-
-   - **Windows:** `%APPDATA%\Adobe\UXP\Plugins\External\`
-   - **macOS:** `~/Library/Application Support/Adobe/UXP/Plugins/External/`
-
-   بحيث يصبح المسار النهائي هكذا:
-
-   - Windows: `C:\Users\<اسمك>\AppData\Roaming\Adobe\UXP\Plugins\External\com.arsinek.artisan\manifest.json`
-   - macOS: `~/Library/Application Support/Adobe/UXP/Plugins/External/com.arsinek.artisan/manifest.json`
-
-   لو مجلد `External` غير موجود، أنشئه بنفس الاسم.
-3. اقفل فوتوشوب **بالكامل** ثم افتحه.
-4. من قائمة **Plugins** اختر **ARTISAN**.
-
-## 4. الطريقة الثالثة: UXP Developer Tool (للمطوّرين فقط)
+## 4. الطريقة الثالثة: UXP Developer Tool (للمطوّرين)
 
 1. نزّل **UXP Developer Tool** من Creative Cloud.
-2. اضغط **Add Plugin** واختر `manifest.json` من داخل مجلد الإضافة.
+2. اضغط **Add Plugin** واختر `manifest.json` من داخل مجلد `com.arsinek.artisanuxp`.
 3. اضغط **Load**، ثم افتح اللوحة من قائمة **Plugins** في فوتوشوب.
 
 ## 5. الاستخدام الأول
@@ -54,17 +54,22 @@
 
 | المشكلة | السبب | الحل |
 | --- | --- | --- |
-| الإضافة غير موجودة في قائمة Plugins | المجلد في مكان لا يقرأه فوتوشوب، أو لم يُعد تشغيله بالكامل | أعد الخطوة 2 أو 3، ثم اقفل فوتوشوب من كل النوافذ وافتحه |
-| ظهرت مرة ثم اختفت بعد إعادة التشغيل | فوتوشوب يقرأ قائمة إضافات مخزّنة بدل أن يقرأ المجلد | احذف المجلد `%APPDATA%\Adobe\UXP\PluginsInfo\v1` ثم افتح فوتوشوب |
+| رسالة «برجاء المحاولة مرة أخرى» عند دبل كليك على `.ccx` | رسالة مثبّت Creative Cloud، وليست من الإضافة | استخدم الطريقة الأولى (مجلد + Developer Mode) |
+| «Creative Cloud cannot open files of this type» | ربط ملف `.ccx` تغيّر | كليك يمين ← Open with ← UnifiedPluginInstallerAgent |
+| الإضافة غير موجودة في قائمة Plugins بعد نسخ المجلد | Developer Mode غير مفعّل، أو القائمة المخزّنة قديمة | فعّل Developer Mode، ثم امسح `%APPDATA%\Adobe\UXP\PluginsInfo\v1` وأعد تشغيل فوتوشوب |
+| ظهرت مرة ثم اختفت بعد إعادة التشغيل | فوتوشوب قرأ قائمة مخزّنة بدل المجلد | امسح `%APPDATA%\Adobe\UXP\PluginsInfo\v1` ثم افتح فوتوشوب |
+| لا شيء يظهر إطلاقًا، ولا يوجد حتى فحص `ARTISAN PROBE` | الإصدار أقدم من 23.3 أو Developer Mode لم يُفعّل | تحقّق من **Help ← About Photoshop** |
 | شريط أحمر أعلى اللوحة فيه نص خطأ | خطأ في الشيفرة عند بدء التشغيل | الشريط يعرض اسم الملف والسطر؛ أرسل نصه كما هو |
 | اللوحة فارغة بلا شريط خطأ | المستند لم يُفتح بعد أو تعذّر تحميل وحدة واحدة | افتح مستندًا؛ الوحدات الأخرى تعمل مستقلة |
 | العربية تظهر مفكّكة | خط بلا تشكيل عربي | اختر خطًا عربيًا مثبّتًا من متصفح الخطوط في وحدة الخطوط |
 | التصدير إلى JPEG يفشل | لا يوجد مُرمِّز في هذه البيئة | استخدم PNG، وهو مُرمَّز داخل الإضافة دائمًا |
 
+في حزمة الطريقة الأولى فحص صغير مستقل اسمه **ARTISAN PROBE**: لوحة لا تفعل شيئًا غير عرض اسمها وإصدار فوتوشوب وUXP. ظهوره في قائمة **Plugins** يعني أن مسار التحميل سليم وأن المشكلة في الإضافة نفسها؛ وعدم ظهوره يعني أن المشكلة في الإعداد أو في إصدار فوتوشوب.
+
 ## 7. إلغاء التثبيت
 
-- من الطريقة الأولى: Creative Cloud Desktop ← Plugins ← ARTISAN ← إزالة.
-- من الطريقة الثانية: احذف المجلد `com.arsinek.artisan` من مسار `External` أعلاه.
+- من الطريقة الأولى: احذف مجلد `com.arsinek.artisanuxp` من `Plugins\External`، وامسح `PluginsInfo\v1`.
+- من الطريقة الثانية: Creative Cloud Desktop ← Plugins ← ARTISAN ← إزالة.
 - من الطريقة الثالثة: **Remove** في UXP Developer Tool.
 
 لا تُكتب أي بيانات خارج مجلد بيانات الإضافة (أصول، إعدادات، سير عمل)، ويمكن مسحها من الإعدادات ← مسح البيانات.

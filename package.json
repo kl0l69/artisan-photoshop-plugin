@@ -1,6 +1,6 @@
 {
   "name": "artisan-photoshop-plugin",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "private": true,
   "description": "ARTISAN — offline-first Photoshop UXP creative suite (design tools, Arabic typography, batch, export)",
   "author": "arsinek",

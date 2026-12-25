@@ -6,15 +6,16 @@
 
 ## التنصيب
 
-1. نزّل `ARTISAN-1.1.6.ccx` من صفحة الإصدارات ودبل كليك عليه؛ يتولى Adobe Creative Cloud تثبيته.
-2. اقفل فوتوشوب بالكامل ثم افتحه، واختر **ARTISAN** من قائمة **Plugins**.
+الطريقة الأولى، ولا تمرّ على Creative Cloud:
 
-لو لم يعمل ملف `.ccx`، فيه طريقة تانية بدون Creative Cloud: فك ضغط `artisan-1.1.6.zip`، وأعد تسمية
-المجلد `artisan` إلى `com.arsinek.artisan`، وحطه في
-`%APPDATA%\Adobe\UXP\Plugins\External\` على ويندوز أو
-`~/Library/Application Support/Adobe/UXP/Plugins/External/` على ماك، وبعدين اقفل فوتوشوب وافتحه.
+1. فك ضغط `ARTISAN-1.1.7-dev.zip`؛ جواه مجلد اسمه `com.arsinek.artisanuxp`.
+2. في فوتوشوب: **Edit ← Preferences ← Plugins**، علّم على **Enable Developer Mode**، ثم اقفل فوتوشوب بالكامل.
+3. انقل مجلد `com.arsinek.artisanuxp` إلى `%APPDATA%\Adobe\UXP\Plugins\External\` على ويندوز، أو `~/Library/Application Support/Adobe/UXP/Plugins/External/` على ماك.
+4. افتح فوتوشوب واختر **ARTISAN** من قائمة **Plugins**.
 
-المتطلب الوحيد: Photoshop 23.3 أو أحدث. الخطوات كاملة في [docs/INSTALL.md](docs/INSTALL.md).
+الطريقة الثانية: نزّل `ARTISAN-1.1.7.ccx` ودبل كليك عليه ليتولّى Adobe Creative Cloud تثبيته.
+
+المتطلب: Photoshop 23.3 أو أحدث. الخطوات كاملة واستكشاف الأخطاء في [docs/INSTALL.md](docs/INSTALL.md).
 
 ## المطوّر
 
